@@ -176,7 +176,6 @@ h2 .n { color: var(--ash-dim); font-family: var(--body); font-weight: 400; font-
 .card .who { font-size: 13px; color: var(--ash); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .apps { display: flex; gap: 4px; flex-wrap: wrap; }
 .chip { font-size: 10.5px; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ash); }
-.card.mine .pic { box-shadow: 0 0 0 2px var(--seal-lit); }
 .empty { color: var(--ash-dim); padding: 40px 0; grid-column: 1 / -1; text-align: center; border: 1px dashed var(--line); border-radius: 16px; }
 
 /* ── voting ── */
