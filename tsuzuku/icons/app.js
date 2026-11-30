@@ -132,7 +132,7 @@ function renderSubmit() {
   $('#done').hidden = !mine;
   if (mine) {
     $('#done-when').textContent = fmtFull(S.submitCloses);
-    $('#done-icons').replaceChildren(mocks(mine.icons));
+    $('#done-icons').replaceChildren(mocks(mine.thumbs || mine.icons));
   } else if (!$('#drops').childElementCount) {
     renderDrops();
   }
@@ -376,9 +376,17 @@ $('#vote-more').addEventListener('click', () => { votingMore = true; render(); }
 // ── viewer ───────────────────────────────────────────────────────────────
 
 function view(e, cat) {
-  const icon = e.icons[cat] || e.icons.phone || e.icons.tv || e.icons.atlas;
-  $('#viewer-img').src = at(icon);
-  $('#viewer-mocks').replaceWith(Object.assign(mocks(cat ? { [cat]: icon } : e.icons), { id: 'viewer-mocks' }));
+  const pick = (m) => m[cat] || m.phone || m.tv || m.atlas;
+  const thumbs = e.thumbs || e.icons;
+  const full = at(pick(e.icons));
+  // The small copy straight away, then the original once it has arrived.
+  const img = $('#viewer-img');
+  img.src = at(pick(thumbs));
+  img.dataset.full = full;
+  const big = new Image();
+  big.onload = () => { if (img.dataset.full === full) img.src = full; };
+  big.src = full;
+  $('#viewer-mocks').replaceWith(Object.assign(mocks(cat ? { [cat]: pick(thumbs) } : thumbs), { id: 'viewer-mocks' }));
   $('#viewer-name').textContent = e.username ? '@' + e.username : 'Anonymous';
   $('#viewer-desc').textContent = e.description || '';
   $('#viewer').showModal();
