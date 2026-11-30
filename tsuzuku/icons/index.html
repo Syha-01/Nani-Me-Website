@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tsuzuku Icon Contest</title>
+  <meta name="description" content="Design the next Tsuzuku icon. Submit for a week, then everyone votes.">
+  <link rel="icon" href="/tsuzuku/images/favicon.png">
+  <meta property="og:title" content="Tsuzuku Icon Contest">
+  <meta property="og:description" content="Design the next Tsuzuku icon. Submit for a week, then everyone votes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tsuzuku/icons/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/tsuzuku/">
+      <img src="/tsuzuku/images/favicon.png" alt="" width="32" height="32">
+      <span>Tsuzuku</span>
+    </a>
+    <div class="status" id="status" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Icon contest</p>
+      <h1>Give Tsuzuku<br>its next face.</h1>
+      <p class="lede">
+        Send in an icon for Tsuzuku on your phone, Tsuzuku TV and Tsuzuku Atlas on desktop.
+        When the week is up, everyone votes. The top three in each app become icons you can
+        pick in Settings, and the winner becomes the default.
+      </p>
+
+      <ol class="steps" id="steps">
+        <li data-phase="submit"><span class="step-n">1</span><div><b>Submit</b><small id="step-submit"></small></div></li>
+        <li data-phase="vote"><span class="step-n">2</span><div><b>Vote</b><small id="step-vote"></small></div></li>
+        <li data-phase="closed"><span class="step-n">3</span><div><b>Winners</b><small>Announced in the app</small></div></li>
+      </ol>
+    </section>
+
+    <!-- ── before it opens ── -->
+    <section class="panel" id="soon" hidden>
+      <h2>Submissions open soon</h2>
+      <p class="muted" id="soon-text"></p>
+    </section>
+
+    <!-- ── submitting ── -->
+    <section id="submit" hidden>
+      <div class="split">
+        <form class="panel form" id="form" novalidate>
+          <h2>Your entry</h2>
+
+          <fieldset class="mode">
+            <legend>What are you sending?</legend>
+            <label class="seg">
+              <input type="radio" name="mode" value="all" checked>
+              <span><b>One icon</b><small>Used for all three apps</small></span>
+            </label>
+            <label class="seg">
+              <input type="radio" name="mode" value="each">
+              <span><b>One per app</b><small>Any or all of the three</small></span>
+            </label>
+          </fieldset>
+
+          <p class="rules">Square (1:1), up to 5 MB. <b>Have an SVG? Even better</b> — it stays sharp at every size. Otherwise PNG, JPEG or WebP, at least 256×256; 1024×1024 is best.</p>
+
+          <div class="drops" id="drops"></div>
+
+          <div class="sizes" id="sizes" hidden>
+            <p class="sizes-head">How it looks at each size</p>
+            <div id="sizes-rows"></div>
+          </div>
+
+          <label class="field">
+            <span>Tsuzuku username <em>optional</em></span>
+            <div class="at"><input type="text" name="username" maxlength="32" autocomplete="off" spellcheck="false" placeholder="your name in Rankings"></div>
+          </label>
+
+          <label class="field">
+            <span>What it means for Tsuzuku <em>optional</em></span>
+            <textarea name="description" maxlength="200" rows="3" placeholder="A line or two about the idea behind it"></textarea>
+            <small class="count"><span id="desc-count">0</span>/200</small>
+          </label>
+
+          <p class="error" id="form-error" role="alert"></p>
+          <button class="btn btn-seal" type="submit" id="send">Send my icon</button>
+        </form>
+
+        <div class="panel done" id="done" hidden>
+          <h2>Your icon is in.</h2>
+          <p class="muted">Thanks. Voting opens <span id="done-when"></span> — come back and pick your favourites.</p>
+          <div class="done-icons" id="done-icons"></div>
+        </div>
+
+        <div class="gallery-wrap">
+          <div class="gallery-head">
+            <h2>Already submitted <span class="n" id="count"></span></h2>
+            <div class="tabs" role="tablist" id="tabs">
+              <button role="tab" data-cat="" aria-selected="true">All</button>
+              <button role="tab" data-cat="phone">Tsuzuku</button>
+              <button role="tab" data-cat="tv">TV</button>
+              <button role="tab" data-cat="atlas">Atlas</button>
+            </div>
+          </div>
+          <p class="muted small">Check here before you send yours, so you're not sending in one that's already in.</p>
+          <div class="grid" id="gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── voting ── -->
+    <section id="vote" hidden>
+      <div class="vote-intro">
+        <h2>Pick one in each app</h2>
+        <p class="muted">One vote for Tsuzuku, one for Tsuzuku TV and one for Tsuzuku Atlas. Tap an icon to see it larger. Results stay hidden until the winners are announced.</p>
+      </div>
+      <div id="vote-cats"></div>
+      <div class="castbar" id="castbar">
+        <span id="cast-text"></span>
+        <p class="error" id="vote-error" role="alert"></p>
+        <button class="btn btn-seal" id="cast" disabled>Cast my votes</button>
+      </div>
+    </section>
+
+    <!-- ── after ── -->
+    <section class="panel" id="closed" hidden>
+      <h2>Voting has closed</h2>
+      <p class="muted">Thanks to everyone who drew and voted. The winners will show up in Tsuzuku — the top three as icons in Settings, and the first as the new default.</p>
+    </section>
+
+    <section class="panel recorded" id="recorded" hidden>
+      <div class="seal-dot" aria-hidden="true"></div>
+      <h2>Your votes have been recorded.</h2>
+      <p class="muted" id="recorded-text">Thanks for voting. The results stay private until the winners are announced in Tsuzuku.</p>
+      <button class="btn" id="vote-more" hidden>Vote in the rest</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Tsuzuku · Tsuzuku TV · Tsuzuku Atlas</span>
+  </footer>
+
+  <dialog id="viewer">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <div class="viewer-body">
+      <img id="viewer-img" alt="">
+      <div class="mock-row" id="viewer-mocks"></div>
+      <p class="viewer-name" id="viewer-name"></p>
+      <p class="viewer-desc" id="viewer-desc"></p>
+    </div>
+  </dialog>
+
+
+  <script>window.CONTEST_API = 'https://40-233-2-230.sslip.io/contest';</script>
+  <script src="/tsuzuku/icons/app.js"></script>
+</body>
+</html>
