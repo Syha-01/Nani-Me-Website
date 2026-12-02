@@ -52,12 +52,12 @@
     },
     {
       "source": "/apk-universal",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v6.4.0/tsuzuku-v6.4.0-universal.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.0.0/tsuzuku-v7.0.0-universal.apk",
       "permanent": false
     },
     {
       "source": "/apk-universal/",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v6.4.0/tsuzuku-v6.4.0-universal.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.0.0/tsuzuku-v7.0.0-universal.apk",
       "permanent": false
     },
     {
