@@ -40,30 +40,39 @@ li { margin: 6px 0; }
 <main>
 <a class="back" href="/tsuzuku/">← Tsuzuku</a>
 <h1>Privacy</h1>
-<p class="date">Last updated 14 November 2026</p>
+<p class="date">Last updated 2 December 2026</p>
 
-<p>Tsuzuku is a free Android app, made by one developer. You can use it without an account. This page lists everything it stores about you, why, and how to have it deleted.</p>
+<p>Tsuzuku is a free Android app, made by one developer. You can use it without an account. This page lists everything it stores about you, why, and how to delete it. In the app, <strong>Settings › Privacy</strong> shows what is kept about you, has a switch for each thing below that can be turned off, and deletes everything with one button.</p>
 
 <h2>On your phone only</h2>
 <p>Your library, watch progress, downloads and settings live on your phone. They don't leave it unless you turn on one of the features below.</p>
 
-<h2>If you join the rankings or make an account</h2>
+<h2>Always sent, from everyone</h2>
 <ul>
-<li><strong>Your username</strong> and, if you set them, a password (stored only as a hash, never readable) and an email address. The email is used only to help you back into your account, for example to send a password reset code.</li>
-<li><strong>What you watch for the rankings:</strong> the show, the episode and the minutes watched, which make up the leaderboards and your monthly wrap.</li>
-<li><strong>Your profile:</strong> your picture, the items you own or wear from the shop, your coins, who you follow, and your stories.</li>
-<li><strong>Chat:</strong> the messages you send in chats, watch parties and direct messages.</li>
-<li><strong>A backup of your library</strong>, if you turn backup on, so you can restore it on another phone.</li>
-<li><strong>MyAnimeList or AniList:</strong> if you sign in with one, Tsuzuku keeps your user name and id there, and uses their sign-in to update your list on your behalf. Your password for those sites never reaches Tsuzuku.</li>
-<li><strong>Ko-fi supporters:</strong> the support and a scrambled copy (a hash) of your Ko-fi email, only to recognise renewals.</li>
+<li><strong>The app was opened today:</strong> a random install id and the app version, at most once a day, so I know how many people use the app. It isn't tied to your name, your account or your phone's identity, and it carries nothing about what you watch. This is the one thing that can't be turned off.</li>
 </ul>
 
-<h2>Everyone who uses the app</h2>
+<h2>Only if you turn it on</h2>
 <ul>
-<li><strong>A random install id</strong> and the app version, sent at most once a day, so I know how many people use the app. It isn't tied to your name or your phone's identity.</li>
-<li><strong>Playback problems:</strong> when an episode fails to load, the show, episode and the server that failed, so broken sources can be fixed. No personal details are included.</li>
+<li><strong>Problem reports:</strong> when an episode fails to load, the show, episode and the server that failed, so broken sources can be fixed. They aren't linked to you.</li>
 <li><strong>Contact the developer:</strong> anything you send there, with your app version and phone model, and a way to reach you if you give one. Bug reports and feature requests are shown to other users and copied to the Tsuzuku Discord; "Something else" is seen only by you and me.</li>
 </ul>
+
+<h2>If you have a Tsuzuku account</h2>
+<p>An account is what keeps your phone, TV and Tsuzuku Atlas in sync, brings your list back on a new phone, and lets you use the rankings, friends and chat. You make one by joining the rankings, signing up with a username, or turning on <strong>Tsuzuku account</strong> in Settings › Privacy after signing in with MyAnimeList or AniList.</p>
+<ul>
+<li><strong>Your username</strong> and, if you set them, a password (stored only as a hash, never readable) and an email address. The email is used only to help you back into your account, for example to send a password reset code.</li>
+<li><strong>MyAnimeList or AniList:</strong> if you sign in with one, your user name, picture and id there. Tsuzuku uses their sign-in to update your list on your behalf; your password for those sites never reaches Tsuzuku, and your list stays on their site.</li>
+<li><strong>A backup of your library</strong> (your saved shows and where you are in each), unless you turn backup off.</li>
+<li><strong>What you watch for the rankings</strong>, if you join them: the show, the episode and the minutes watched, which make up the leaderboards and your monthly wrap. Leaving the boards takes you off them.</li>
+<li><strong>What you're watching right now</strong>, only if you turn on "Show followers what I'm watching": the show and episode while it plays, shown to people who follow you.</li>
+<li><strong>Your profile:</strong> your picture, the items you own or wear from the shop, your coins, titles, who you follow, and your stories. When you find a secret title while on the rankings, your username and the title are announced in the app and on the Tsuzuku Discord.</li>
+<li><strong>Chat:</strong> the messages you send in chats, watch parties and direct messages.</li>
+</ul>
+<p><strong>Accounts made before 7.0.</strong> Until Tsuzuku 7.0, signing in with MyAnimeList or AniList made a Tsuzuku account automatically, holding your name, picture and a backup of your list, so your TV and Atlas could sync. If that happened to you, the app tells you once, and Settings › Privacy lets you keep it, turn parts off, or delete it.</p>
+
+<h2>Supporting Tsuzuku</h2>
+<p>Support is sent with PayPal, to an account a friend of the developer holds for Tsuzuku. PayPal handles the payment under its own privacy policy; Tsuzuku never sees your card or bank details. If you add your Tsuzuku username to the note, it is used only to thank you in the app. Earlier Ko-fi supporters: the support and a scrambled copy (a hash) of the Ko-fi email are kept, only to recognise renewals.</p>
 
 <h2>What Tsuzuku doesn't do</h2>
 <ul>
@@ -72,14 +81,27 @@ li { margin: 6px 0; }
 <li>Nothing is sold or shared with anyone for marketing.</li>
 </ul>
 
-<h2>Where it's kept</h2>
-<p>Account data is stored on <a href="https://www.convex.dev">Convex</a>, the service that runs Tsuzuku's server. Password reset emails are sent from tsuzuku.support@gmail.com through Gmail. Videos come from third-party sites, which see your connection as they would in a browser.</p>
+<h2>Where it's kept, and who else is involved</h2>
+<ul>
+<li><a href="https://www.convex.dev">Convex</a> runs Tsuzuku's server and stores account data.</li>
+<li><a href="https://www.cloudflare.com/developer-platform/r2/">Cloudflare R2</a> stores profile and chat pictures and library backups.</li>
+<li>Gmail sends password reset emails from tsuzuku.support@gmail.com.</li>
+<li>Discord receives contact messages marked public and title announcements, through the Tsuzuku server's own channels.</li>
+<li>App updates come from Expo and GitHub, and this website is hosted by Vercel; like any web server they see your connection, not your account.</li>
+<li>Videos, posters and show details come from third-party sites (anime sites, MyAnimeList, AniList and similar), which see your connection as they would in a browser. Tsuzuku sends them the show you are opening, never your account.</li>
+</ul>
 
 <h2>Deleting your data</h2>
-<p>To have your account and everything tied to it deleted, send a request from Settings › Contact the developer, or email <a href="mailto:tsuzuku.support@gmail.com">tsuzuku.support@gmail.com</a> with your username. Uninstalling the app removes everything stored on your phone.</p>
+<p>In the app, open <strong>Settings › Privacy › Delete my Tsuzuku data</strong>. It deletes your account and everything tied to it from the server straight away, and can't be undone; your list and progress on your phone stay. You can also ask from Settings › Contact the developer, or email <a href="mailto:tsuzuku.support@gmail.com">tsuzuku.support@gmail.com</a> with your username. Uninstalling the app removes everything stored on your phone.</p>
+
+<h2>Children</h2>
+<p>Tsuzuku isn't meant for children under 13, and accounts aren't made knowingly for them. If you think a child has an account, write to the address below and it will be deleted.</p>
+
+<h2>Changes</h2>
+<p>When this page changes, the date at the top changes, and anything that affects what is kept is said in the app's What's New.</p>
 
 <h2>Contact</h2>
-<p><a href="mailto:tsuzuku.support@gmail.com">tsuzuku.support@gmail.com</a></p>
+<p><a href="mailto:tsuzuku.support@gmail.com">tsuzuku.support@gmail.com</a> · <a href="/tsuzuku/terms/">Terms of Service</a></p>
 </main>
 </body>
 </html>
