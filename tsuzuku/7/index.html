@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Everything in Tsuzuku 7.0: pick where shows come from, Re:ANIME, downloads with both languages, richer series pages, anime news, a corner player, widgets and much more.">
+<meta name="theme-color" content="#08080A">
+<meta property="og:title" content="Tsuzuku 7.0">
+<meta property="og:description" content="The biggest Tsuzuku release yet: pick where shows come from, downloads with both languages, richer series pages, anime news and more.">
+<meta property="og:image" content="https://nani-me-website.vercel.app/tsuzuku/images/og.jpg">
+<link rel="icon" type="image/png" href="/tsuzuku/images/favicon.png">
+<title>Tsuzuku 7.0 — what's new</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* The full notes for one release, read top to bottom: what changes how you
+   find shows, then how you watch them, then everything smaller. Each part
+   is a heading, a few plain lines and, where it helps, the screen itself. */
+:root {
+    --sumi: #08080A;
+    --sumi-2: #111115;
+    --sumi-3: #18181D;
+    --washi: #E7E7E9;
+    --ash: #97969B;
+    --ash-dim: #6E6D74;
+    --line: #1E1E23;
+    --seal: #6F161F;
+    --seal-lit: #A8202E;
+    --display: 'Shippori Mincho B1', Georgia, serif;
+    --body: 'Zen Kaku Gothic New', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0; background: var(--sumi); color: var(--ash);
+    font: 400 16px/1.65 var(--body);
+    -webkit-font-smoothing: antialiased;
+}
+main {
+    max-width: 920px; margin: 0 auto;
+    padding-block: 40px 96px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--washi); text-decoration-color: var(--seal-lit); text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--seal-lit); }
+:focus-visible { outline: 2px solid var(--washi); outline-offset: 3px; }
+::selection { background: var(--seal); color: var(--washi); }
+
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+
+header.head { margin: 36px 0 8px; display: grid; gap: 14px; }
+.kicker { margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seal-lit); font-weight: 700; }
+h1 {
+    font: 800 clamp(44px, 10vw, 84px)/1 var(--display); color: var(--washi);
+    margin: 0; letter-spacing: -0.01em;
+}
+.lede { margin: 0; max-width: 60ch; color: var(--washi); font-size: 18px; }
+.stamp { margin: 0; font-size: 13px; color: var(--ash-dim); letter-spacing: 0.04em; }
+.get { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.btn.main { background: var(--seal-lit); color: #fff; }
+.btn.main:hover { background: #bd2534; color: #fff; }
+.btn.alt { border: 1px solid var(--line); color: var(--washi); }
+.btn.alt:hover { border-color: var(--ash-dim); color: var(--washi); }
+
+.jump {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 28px 0 0; padding: 14px 0;
+    border-block: 1px solid var(--line); list-style: none; font-size: 14px;
+}
+.jump a { color: var(--ash); text-decoration: none; }
+.jump a:hover { color: var(--washi); }
+
+section.part { margin-top: 64px; scroll-margin-top: 24px; }
+.part > h2 {
+    margin: 0 0 6px; font: 600 clamp(26px, 4.4vw, 34px)/1.15 var(--display); color: var(--washi);
+}
+.part > .say { margin: 0 0 22px; max-width: 62ch; font-size: 16px; }
+
+.feature {
+    display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; align-items: start;
+    padding: 24px 0; border-top: 1px solid var(--line);
+}
+.feature.text { grid-template-columns: minmax(0, 1fr); }
+.feature h3 { margin: 0 0 6px; font: 700 19px/1.3 var(--body); color: var(--washi); }
+.feature p { margin: 0 0 10px; max-width: 58ch; }
+.feature ul { margin: 0; padding-left: 18px; max-width: 58ch; }
+.feature li { margin: 4px 0; }
+.feature b { color: var(--washi); font-weight: 500; }
+.shot {
+    margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
+    background: var(--sumi-2); aspect-ratio: 1220 / 2712;
+}
+.shot.wide { aspect-ratio: 2712 / 1220; }
+.feature.landscape { grid-template-columns: minmax(0, 1fr); }
+.feature.landscape .shot { max-width: 640px; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.where { font-size: 13px; color: var(--ash-dim); }
+
+.small { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 8px; }
+.small div { background: var(--sumi-2); border-radius: 16px; padding: 16px 18px; }
+.small h3 { margin: 0 0 4px; font: 700 15px/1.35 var(--body); color: var(--washi); }
+.small p { margin: 0; font-size: 14px; }
+
+.how { background: var(--sumi-2); border-radius: 20px; padding: 24px; margin-top: 64px; }
+.how h2 { margin: 0 0 8px; font: 600 26px/1.2 var(--display); color: var(--washi); }
+.how p { margin: 0 0 10px; max-width: 64ch; }
+.how p:last-child { margin: 0; }
+
+@media (max-width: 680px) {
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature .shot { max-width: 300px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a href="/tsuzuku/">← Tsuzuku</a>
+    <a href="https://discord.gg/pT3MxSY9yd">Discord</a>
+  </div>
+
+  <header class="head">
+    <p class="kicker">Tsuzuku for Android</p>
+    <h1>7.0</h1>
+    <p class="lede">The biggest Tsuzuku yet. You pick where shows come from, every show has more to read and to watch, downloads can carry both languages, and an episode can keep playing while you browse.</p>
+    <p class="stamp">December 2026</p>
+    <div class="get">
+      <a class="btn main" href="/apk">Download 7.0</a>
+      <a class="btn alt" href="https://github.com/Syha-01/Tsuzuku/releases/latest">All files on GitHub</a>
+    </div>
+  </header>
+
+  <ul class="jump">
+    <li><a href="#catalogue">Where shows come from</a></li>
+    <li><a href="#series">Series pages</a></li>
+    <li><a href="#downloads">Downloads</a></li>
+    <li><a href="#watching">Watching</a></li>
+    <li><a href="#subtitles">Subtitles</a></li>
+    <li><a href="#more">Everything else</a></li>
+    <li><a href="#known">Known issues</a></li>
+    <li><a href="#get">How to get it</a></li>
+  </ul>
+
+  <section class="part" id="catalogue">
+    <h2>Where shows come from</h2>
+    <p class="say">Home and search can now come from the place you trust most. Wherever a show comes from, it still plays from every source that has it.</p>
+
+    <div class="feature">
+      <div>
+        <h3>The catalogue button</h3>
+        <p>The first button on the tab bar shows where Home and search come from. Tap it to switch:</p>
+        <ul>
+          <li><b>AniList</b> or <b>MyAnimeList</b>, when you're signed in to one</li>
+          <li><b>Re:ANIME</b>, the biggest list of shows, with news, rankings and trailers</li>
+          <li><b>KotoPlay</b>, where Tsuzuku plays from, so everything listed has a source. Still the default.</li>
+          <li><b>AnimeAV1</b> and <b>AnimeSalt</b>, for only what plays in Spanish or Hindi</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="shots/catalogue.jpg" alt="The catalogue picker opened from the tab bar" loading="lazy"></figure>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Re:ANIME's Home</h3>
+        <p>Trending, new episodes, just added, most popular, top rated and coming soon, straight from Re:ANIME. Shows you already follow keep their place: a card opens the same page, with your progress, as it would from anywhere else.</p>
+      </div>
+      <figure class="shot"><img src="shots/reanime-home.jpg" alt="Home with Re:ANIME's rows" loading="lazy"></figure>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Your defaults, asked once</h3>
+        <p>Opening 7.0 asks how you like to watch, one page: where shows come from, audio and subtitles, <b>what plays when a show doesn't have that</b> (no dub in your language, say), typesetting, quality and where downloads come from. Change any of it later in Settings › Playback › Set your defaults.</p>
+      </div>
+      <figure class="shot"><img src="shots/defaults.jpg" alt="The Set your defaults page" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="part" id="series">
+    <h2>Series pages</h2>
+    <p class="say">Every show Re:ANIME carries now comes with much more to read before you press play.</p>
+
+    <div class="feature">
+      <div>
+        <h3>Rankings, trailer and studio</h3>
+        <p>Where a show ranks of all time and in its season, its trailer one tap away, and the studio that made it. Tap a studio to see everything else it made.</p>
+      </div>
+      <figure class="shot"><img src="shots/series.jpg" alt="A series page with rankings and a trailer" loading="lazy"></figure>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Episodes as a list</h3>
+        <p>Each episode with its picture and its name, so you can find the one you're after. The numbered grid is a tap away. The list says where it came from, too.</p>
+      </div>
+      <figure class="shot"><img src="shots/episodes.jpg" alt="The episode list with pictures and names" loading="lazy"></figure>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Characters, tags and staff</h3>
+        <p>The characters and their Japanese voices, AniList's tags with spoilers kept back until you ask, and the people who made it, director first. Tap a tag to see every show that has it.</p>
+      </div>
+      <figure class="shot"><img src="shots/tags.jpg" alt="Tags and staff on a series page" loading="lazy"></figure>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Anime news</h3>
+        <p>The latest news sits at the end of Home, from Re:ANIME. Each article reads right in the app, with the shows it talks about one tap away.</p>
+      </div>
+      <figure class="shot"><img src="shots/news.jpg" alt="An anime news article" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="part" id="downloads">
+    <h2>Downloads</h2>
+
+    <div class="feature text">
+      <div>
+        <h3>Both languages in one file</h3>
+        <p>Pick <b>Re:ANIME</b> in the download bar and you get the original release: Japanese and English audio and the full subtitles in a single file, about 1&nbsp;GB an episode at 1080p. Download the dub and it plays in English; the Japanese is still there.</p>
+        <p>KotoPlay is still the default for smaller files.</p>
+      </div>
+    </div>
+
+    <div class="feature text">
+      <div>
+        <h3>Delete once watched</h3>
+        <p>Saved episodes can clear themselves after you watch them, right away, after a day or after a week. Never from under the player.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="watching">
+    <h2>Watching</h2>
+
+    <div class="feature landscape">
+      <div>
+        <h3>The site playing, by name</h3>
+        <p>The player says which site the episode is playing from, KotoPlay or whichever, where it used to read "Server 1/3". The server list names every site the same way, with its own servers under it.</p>
+      </div>
+      <figure class="shot wide"><img src="shots/player.jpg" alt="The player showing KotoPlay as the server" loading="lazy"></figure>
+    </div>
+
+    <div class="feature text">
+      <div>
+        <h3>Keep watching while you browse</h3>
+        <p>Turn on <b>Keep playing when you leave</b> in Settings › Playback and leaving an episode shrinks it into a small player in the corner, so you can look around the app without stopping. Drag it to any corner, tap it to go back, or close it and keep your place.</p>
+      </div>
+    </div>
+
+    <div class="feature text">
+      <div>
+        <h3>Playback your way</h3>
+        <ul>
+          <li><b>Skip length</b>: 2, 5, 10, 15, 20 or 30 seconds a double tap</li>
+          <li><b>Hold to speed up</b> can show the speed and buzz, or not</li>
+          <li><b>Pinch to zoom</b> and the <b>filler marks</b> can be switched off</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="subtitles">
+    <h2>Subtitles</h2>
+
+    <div class="feature landscape">
+      <div>
+        <h3>Line them up with the sound</h3>
+        <p>When subtitles drift, open Timing › Line up with the sound. You see the episode's voices as a strip with each line on top. Drag a line onto its voice, pin it, and pin another later in the episode: everything between is lined up too, even lines that drift further the longer it plays.</p>
+      </div>
+      <figure class="shot wide"><img src="shots/retime.jpg" alt="Lining subtitles up against the sound" loading="lazy"></figure>
+    </div>
+
+    <div class="feature text">
+      <div>
+        <h3>Typesetting: Off, Signs &amp; songs or Full</h3>
+        <p>Pick it in Watch it with on any series page. Full draws every line the way the release styled it.</p>
+      </div>
+    </div>
+
+    <div class="feature text">
+      <div>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Holding or tapping the timing buttons quickly could leave the delay climbing on its own, past Reset. It stops when you let go now, and Reset stays at zero.</li>
+          <li>Timing reaches a full minute either way, where it stopped at 20 seconds.</li>
+          <li>Long lines lost their last word or two on some phones. They wrap properly now.</li>
+          <li>Arabic is in the subtitle translations.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="more">
+    <h2>Everything else</h2>
+    <div class="small">
+      <div><h3>Home screen widgets</h3><p>Continue watching and New for you, on your home screen.</p></div>
+      <div><h3>Updates inside the app</h3><p>New versions download and install from Settings › App, no browser needed.</p></div>
+      <div><h3>Sort Saved more ways</h3><p>By community score, release year or next to air, either way round.</p></div>
+      <div><h3>Sort a genre</h3><p>Most popular, top rated, newest or A–Z, remembered for each genre and its Home row.</p></div>
+      <div><h3>Drag your sources</h3><p>Hold a source's handle in Settings › Sources and drag it where you want it.</p></div>
+      <div><h3>Unique Stream</h3><p>Plays the dub you picked for the series, and downloads too.</p></div>
+      <div><h3>Shows outside KotoPlay</h3><p>A show KotoPlay doesn't carry still opens and plays, from whichever sources have it.</p></div>
+      <div><h3>Season pictures</h3><p>Seasons without a backdrop show their poster instead of an empty card.</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="known">
+    <h2>Known issues</h2>
+    <p class="say">Already on the list and being fixed. No need to report these.</p>
+    <div class="feature text">
+      <div>
+        <ul>
+          <li><b>The corner player button in the player does nothing.</b> Use <b>Keep playing when you leave</b> in Settings › Playback for now.</li>
+          <li><b>Subtitles don't show in picture-in-picture.</b> They're back as soon as you open the app again.</li>
+          <li><b>No universal (32-bit) file for 7.0 yet.</b> If the 64-bit one won't install, stay on 6.4 for now.</li>
+          <li><b>Picking a server in the player also makes it that show's source</b> for the next episodes and the episode count. Change it back in Watch it with › Play from.</li>
+          <li><b>Re:ANIME as the catalogue is slower the first time</b> Home opens; after that it's quick.</li>
+          <li><b>Episode counts for AnimeAV1, TopAnimes and the other language sites</b> can be up to a week behind. KotoPlay's and Re:ANIME's are live.</li>
+          <li><b>Re:ANIME downloads are big</b>, about 1&nbsp;GB an episode at 1080p, because they're the original release with both languages.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="get">
+    <h2>How to get it</h2>
+    <p>7.0 is a <b>new APK</b>, so it doesn't arrive as an update: <a href="/apk">download it</a> and install it over the copy you have. It's the same app, so your list, progress, downloads and settings stay where they are.</p>
+    <p>After this, updates come inside the app again (Settings › App › Check for update), and from 7.0 on, new versions install from there too.</p>
+    <p>The file is for 64-bit phones, which is virtually every Android phone from 2016 on. A 32-bit phone stays on 6.4 until the universal 7.0 is out. Something wrong? Tell us on <a href="https://discord.gg/pT3MxSY9yd">Discord</a> or in Settings › Contact the developer.</p>
+  </section>
+</main>
+</body>
+</html>
