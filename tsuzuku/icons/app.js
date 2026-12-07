@@ -78,6 +78,9 @@ function render() {
   $('#step-vote').textContent = `${fmtDate(S.submitCloses)} – ${fmtDate(S.voteCloses)}`;
   tick();
 
+  const voters = Number(S.voters) || 0;
+  const voterPhrase = voters === 1 ? '1 person has voted' : `${voters.toLocaleString()} people have voted`;
+
   if (p === 'soon') {
     $('#soon').hidden = false;
     $('#soon-text').textContent = `Opens ${fmtFull(S.submitOpens)}.`;
@@ -93,12 +96,15 @@ function render() {
       $('#recorded-text').textContent = all
         ? 'Thanks for voting. The results stay private until the winners are announced in Tsuzuku.'
         : `Thanks. You can still vote in ${CATS.filter((c) => !S.mine.voted[c.key]).map((c) => c.name).join(' and ')}.`;
+      $('#recorded-count').textContent = voters ? `${voterPhrase} so far.` : '';
     } else {
       $('#vote').hidden = false;
+      $('#voter-count').textContent = voters ? `· ${voterPhrase}` : '';
       renderVote();
     }
   } else {
     $('#closed').hidden = false;
+    $('#closed-count').textContent = voters ? `${voterPhrase} in total.` : '';
   }
 
   if (S.preview) {
@@ -113,11 +119,19 @@ function tick() {
   const now = Date.now() + S.skew;
   const el = $('#status');
   el.replaceChildren();
-  const line = (label, t) => el.append(label, ' ', h('b', {}, left(t - now)));
+  const voters = Number(S.voters) || 0;
+  const text = h('span');
+  const line = (label, t) => text.append(label, ' ', h('b', {}, left(t - now)));
   if (S.phase === 'soon') line('Opens in', S.submitOpens);
   else if (S.phase === 'submit') line('Submissions close in', S.submitCloses);
-  else if (S.phase === 'vote') line('Voting closes in', S.voteCloses);
-  else el.append('Contest closed');
+  else if (S.phase === 'vote') {
+    if (voters) text.append(h('b', {}, voters.toLocaleString()), ' voted · ');
+    line('Voting closes in', S.voteCloses);
+  } else {
+    if (voters) text.append(h('b', {}, voters.toLocaleString()), ' voted · ');
+    text.append('Contest closed');
+  }
+  el.append(text);
   // Crossing a boundary flips the page without a reload.
   const t = S.phase === 'soon' ? S.submitOpens : S.phase === 'submit' ? S.submitCloses : S.phase === 'vote' ? S.voteCloses : Infinity;
   if (now >= t && !S.preview) load();

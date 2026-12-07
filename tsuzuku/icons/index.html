@@ -114,7 +114,7 @@
     <!-- ── voting ── -->
     <section id="vote" hidden>
       <div class="vote-intro">
-        <h2>Pick one in each app</h2>
+        <h2>Pick one in each app <span class="n" id="voter-count"></span></h2>
         <p class="muted">One vote for Tsuzuku, one for Tsuzuku TV and one for Tsuzuku Atlas. Tap an icon to see it larger. Results stay hidden until the winners are announced.</p>
       </div>
       <div id="vote-cats"></div>
@@ -129,12 +129,14 @@
     <section class="panel" id="closed" hidden>
       <h2>Voting has closed</h2>
       <p class="muted">Thanks to everyone who drew and voted. The winners will show up in Tsuzuku — the top three as icons in Settings, and the first as the new default.</p>
+      <p class="muted small" id="closed-count"></p>
     </section>
 
     <section class="panel recorded" id="recorded" hidden>
       <div class="seal-dot" aria-hidden="true"></div>
       <h2>Your votes have been recorded.</h2>
       <p class="muted" id="recorded-text">Thanks for voting. The results stay private until the winners are announced in Tsuzuku.</p>
+      <p class="muted small" id="recorded-count"></p>
       <button class="btn" id="vote-more" hidden>Vote in the rest</button>
     </section>
   </main>
