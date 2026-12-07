@@ -32,12 +32,12 @@
     },
     {
       "source": "/tv",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.3.2/tsuzuku-tv-v4.3.2.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.3.3/tsuzuku-tv-v4.3.3.apk",
       "permanent": false
     },
     {
       "source": "/tv/",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.3.2/tsuzuku-tv-v4.3.2.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.3.3/tsuzuku-tv-v4.3.3.apk",
       "permanent": false
     },
     {
