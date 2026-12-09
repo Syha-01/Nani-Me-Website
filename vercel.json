@@ -42,22 +42,22 @@
     },
     {
       "source": "/apk",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.0.0/tsuzuku-v7.0.0-arm64.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.1.0/tsuzuku-v7.1.0-arm64.apk",
       "permanent": false
     },
     {
       "source": "/apk/",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.0.0/tsuzuku-v7.0.0-arm64.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.1.0/tsuzuku-v7.1.0-arm64.apk",
       "permanent": false
     },
     {
       "source": "/apk-universal",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.0.0/tsuzuku-v7.0.0-universal.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.1.0/tsuzuku-v7.1.0-universal.apk",
       "permanent": false
     },
     {
       "source": "/apk-universal/",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.0.0/tsuzuku-v7.0.0-universal.apk",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.1.0/tsuzuku-v7.1.0-universal.apk",
       "permanent": false
     },
     {
