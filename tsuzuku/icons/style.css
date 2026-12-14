@@ -284,7 +284,7 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
 .result { margin-top: 28px; }
 .result h3 { font: 600 clamp(19px, 2.2vw, 23px)/1.2 var(--display); margin: 0 0 12px; }
 .result h3 .n { color: var(--ash-dim); font-family: var(--body); font-weight: 400; font-size: .7em; }
-.podium-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.podium-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .podium-list li { background: var(--sumi-3); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .podium-list li.win { border-color: var(--seal-lit); background: linear-gradient(180deg, rgba(168, 32, 46, .16), var(--sumi-3) 60%); }
 .podium-list img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 22%; background: var(--sumi); }
@@ -295,5 +295,6 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
 .podium-list .bar b { display: block; height: 100%; background: var(--seal-lit); }
 .podium-list .n { font-size: 13px; color: var(--ash); }
 .podium-list .n b { color: var(--washi); font-size: 16px; }
-@media (max-width: 900px) { .podium-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .podium-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.podium-list li.chosen { border-color: var(--washi); }
+.podium-list .tag { align-self: flex-start; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--washi); color: var(--sumi); font-weight: 700; }

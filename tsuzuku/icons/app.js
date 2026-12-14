@@ -115,7 +115,10 @@ function render() {
   }
 }
 
-const ORD = ['', '1st', '2nd', '3rd', '4th', '5th'];
+const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
+// The five going into the apps as icons to pick, beside the straw hat.
+const DEFAULT = '574aa2dba25c';
+const CHOSEN = new Set(['3364e3aeed7a', '0f411af97cc1', '6f0619b699b3', '2ae08fd69183', 'f18ca185f5cd']);
 
 function renderResults() {
   const box = $('#results');
@@ -130,12 +133,14 @@ function renderResults() {
       const share = r.total ? Math.round((e.votes / r.total) * 100) : 0;
       const bar = h('div', { class: 'bar' }, h('b'));
       bar.firstChild.style.width = `${Math.round((e.votes / lead) * 100)}%`;
-      list.append(h('li', { class: e.place === 1 ? 'win' : '' },
-        h('span', { class: 'place' }, `${e.tied ? 'Tied ' : ''}${ORD[e.place] || `${e.place}th`}`),
+      list.append(h('li', { class: [e.place === 1 ? 'win' : '', CHOSEN.has(e.id) || e.id === DEFAULT ? 'chosen' : ''].join(' ').trim() },
+        h('span', { class: 'place' }, `${e.tied ? 'Tied ' : ''}${ord(e.place)}`),
         h('img', { src: at(e.icon), alt: e.username ? `Icon by ${e.username}` : 'Icon by an anonymous entrant', loading: 'lazy', width: 256, height: 256 }),
         h('div', { class: 'by' }, e.username || 'Anonymous'),
         bar,
         h('div', { class: 'n' }, h('b', {}, String(e.votes)), ` vote${e.votes === 1 ? '' : 's'} · ${share}%`),
+        CHOSEN.has(e.id) ? h('span', { class: 'tag' }, 'Coming to the app')
+          : e.id === DEFAULT ? h('span', { class: 'tag' }, 'Stays the default') : null,
       ));
     }
     box.append(h('div', { class: 'result' },
