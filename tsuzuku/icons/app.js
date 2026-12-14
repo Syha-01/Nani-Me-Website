@@ -118,7 +118,7 @@ function render() {
 const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
 // The five going into the apps as icons to pick, beside the straw hat.
 const DEFAULT = '574aa2dba25c';
-const CHOSEN = new Set(['3364e3aeed7a', '0f411af97cc1', '6f0619b699b3', '2ae08fd69183', 'f18ca185f5cd']);
+const CHOSEN = new Set(['3364e3aeed7a', '0f411af97cc1', '837be8f816b9', '2ae08fd69183', 'f18ca185f5cd']);
 
 function renderResults() {
   const box = $('#results');
