@@ -105,12 +105,43 @@ function render() {
   } else {
     $('#closed').hidden = false;
     $('#closed-count').textContent = voters ? `${voterPhrase} in total.` : '';
+    renderResults();
   }
 
   if (S.preview) {
     const bar = $('#preview-bar');
     bar.hidden = false;
     bar.querySelectorAll('button[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
+  }
+}
+
+const ORD = ['', '1st', '2nd', '3rd', '4th', '5th'];
+
+function renderResults() {
+  const box = $('#results');
+  box.replaceChildren();
+  if (!S.results) return;
+  for (const c of CATS) {
+    const r = S.results[c.key];
+    if (!r || !r.top.length) continue;
+    const lead = r.top[0].votes || 1;
+    const list = h('ol', { class: 'podium-list' });
+    for (const e of r.top) {
+      const share = r.total ? Math.round((e.votes / r.total) * 100) : 0;
+      const bar = h('div', { class: 'bar' }, h('b'));
+      bar.firstChild.style.width = `${Math.round((e.votes / lead) * 100)}%`;
+      list.append(h('li', { class: e.place === 1 ? 'win' : '' },
+        h('span', { class: 'place' }, `${e.tied ? 'Tied ' : ''}${ORD[e.place] || `${e.place}th`}`),
+        h('img', { src: at(e.icon), alt: e.username ? `Icon by ${e.username}` : 'Icon by an anonymous entrant', loading: 'lazy', width: 256, height: 256 }),
+        h('div', { class: 'by' }, e.username || 'Anonymous'),
+        bar,
+        h('div', { class: 'n' }, h('b', {}, String(e.votes)), ` vote${e.votes === 1 ? '' : 's'} · ${share}%`),
+      ));
+    }
+    box.append(h('div', { class: 'result' },
+      h('h3', {}, c.name, h('span', { class: 'n' }, ` ${c.sub} · ${r.total.toLocaleString()} votes`)),
+      list,
+    ));
   }
 }
 

@@ -221,7 +221,8 @@ h2 .n { color: var(--ash-dim); font-family: var(--body); font-weight: 400; font-
 .recorded .btn { margin-top: 16px; }
 .seal-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--seal-lit); box-shadow: 0 0 0 8px rgba(168,32,46,.15); }
 
-#soon, #closed { max-width: 640px; }
+#soon { max-width: 640px; }
+#closed > p { max-width: 64ch; }
 
 /* ── viewer ── */
 dialog {
@@ -278,3 +279,21 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
 .size figcaption { font-size: 11px; color: var(--ash); white-space: nowrap; }
 @media (max-width: 560px) { .size-wall { padding: 12px 6px 8px; } .size figcaption { font-size: 10px; } }
 .rules b { color: var(--washi); font-weight: 500; }
+
+/* Results, once voting has closed */
+.result { margin-top: 28px; }
+.result h3 { font: 600 clamp(19px, 2.2vw, 23px)/1.2 var(--display); margin: 0 0 12px; }
+.result h3 .n { color: var(--ash-dim); font-family: var(--body); font-weight: 400; font-size: .7em; }
+.podium-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.podium-list li { background: var(--sumi-3); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.podium-list li.win { border-color: var(--seal-lit); background: linear-gradient(180deg, rgba(168, 32, 46, .16), var(--sumi-3) 60%); }
+.podium-list img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 22%; background: var(--sumi); }
+.podium-list .place { font: 600 14px/1 var(--display); color: var(--ash); }
+.podium-list li.win .place { color: var(--seal-lit); }
+.podium-list .by { font-weight: 700; overflow-wrap: break-word; }
+.podium-list .bar { height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.podium-list .bar b { display: block; height: 100%; background: var(--seal-lit); }
+.podium-list .n { font-size: 13px; color: var(--ash); }
+.podium-list .n b { color: var(--washi); font-size: 16px; }
+@media (max-width: 900px) { .podium-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .podium-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
