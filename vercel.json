@@ -93,18 +93,6 @@
       "source": "/tsuzuku/:path((?!privacy|terms).*)",
       "destination": "/",
       "permanent": false
-    },
-    {
-      "source": "/updates",
-      "has": [
-        {
-          "type": "header",
-          "key": "expo-runtime-version",
-          "value": "(?<runtime>[0-9a-f]{40})"
-        }
-      ],
-      "destination": "https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates/:runtime/manifest",
-      "permanent": false
     }
   ],
   "rewrites": [
@@ -123,6 +111,17 @@
     {
       "source": "/tsuzuku/terms/",
       "destination": "/terms/index.html"
+    },
+    {
+      "source": "/updates",
+      "has": [
+        {
+          "type": "header",
+          "key": "expo-runtime-version",
+          "value": "(?<runtime>[0-9a-f]{40})"
+        }
+      ],
+      "destination": "https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates/:runtime/manifest"
     }
   ],
   "headers": [
@@ -141,6 +140,23 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/updates",
+      "headers": [
+        {
+          "key": "expo-protocol-version",
+          "value": "1"
+        },
+        {
+          "key": "expo-sfv-version",
+          "value": "0"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=0, no-store"
         }
       ]
     }
