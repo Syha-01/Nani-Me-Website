@@ -218,3 +218,71 @@ figcaption { padding: 12px 2px 0; font-size: 15px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* ── motion ──
+   One opening, then the page moves only with the scroll or a tap. Nothing
+   loops, and nothing hides text while it waits for its turn. */
+@view-transition { navigation: auto; }
+.site-head { view-transition-name: head; }
+.react { position: absolute; bottom: 14%; font-size: 34px; opacity: 0; pointer-events: none; }
+.together .tall { position: relative; overflow: visible; }
+.together .tall img { border-radius: inherit; }
+.hat-btn { padding: 0; border: 0; background: none; cursor: pointer; }
+.hat-btn img { width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color .15s, border-color .15s, scale .15s; }
+    .btn:active { scale: .96; }
+
+    .hero::before { animation: field .7s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 50% 0; }
+    .hero-text > * { animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+    .hero-text > :nth-child(2) { animation-delay: .07s; }
+    .hero-text > :nth-child(3) { animation-delay: .14s; }
+    .hero-text > :nth-child(4) { animation-delay: .21s; }
+    .stage .tv { animation: from-below .8s .1s cubic-bezier(.2, .8, .2, 1) both; }
+    .stage .pc { animation: from-left .8s .28s cubic-bezier(.2, .8, .2, 1) both; }
+    .stage .handset { animation: from-below .8s .42s cubic-bezier(.2, .8, .2, 1) both; }
+    .stage .hat { animation: drop .95s .75s both; transform-origin: 50% 90%; }
+    .hat-btn.toss img { animation: toss 1s both; }
+    .lead > .shot { animation: from-below .8s .1s cubic-bezier(.2, .8, .2, 1) both; }
+    .react.go { animation: float 2.2s var(--wait) cubic-bezier(.3, .5, .4, 1) both; }
+    .foot-hat { transition: rotate .35s cubic-bezier(.3, 1.6, .5, 1), translate .35s cubic-bezier(.3, 1.6, .5, 1); }
+    .foot-hat:hover { rotate: -12deg; translate: 0 -8px; }
+
+    @supports (animation-timeline: view()) {
+        .player .shot, .together .wide, .yours .wide, .halves .shot {
+            animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;
+        }
+        .together .tall, .offline .tall, .yours .tall, .list .pair > * {
+            animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
+        }
+        .list .pair > :last-child, .yours .tall { --far: 150px; }
+    }
+}
+@keyframes field { from { transform: scaleY(0); } }
+@keyframes rise { from { transform: translateY(26px); opacity: 0; } }
+@keyframes from-below { from { transform: translateY(140px); opacity: 0; } }
+@keyframes from-left { from { transform: translateX(-56px); opacity: 0; } }
+@keyframes grow { from { transform: scale(.88); } }
+@keyframes lift { from { transform: translateY(var(--far, 70px)); } }
+@keyframes drop {
+    0% { transform: translateY(-190%) rotate(-28deg); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    45% { transform: none; opacity: 1; animation-timing-function: ease-out; }
+    56% { transform: scale(1.07, .86); animation-timing-function: ease-out; }
+    74% { transform: translateY(-9%) rotate(4deg); animation-timing-function: ease-in; }
+    90% { transform: scale(1.02, .96); }
+    100% { transform: none; }
+}
+@keyframes toss {
+    0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+    45% { transform: translateY(-75%) rotate(190deg); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+    82% { transform: rotate(360deg); }
+    90% { transform: rotate(360deg) scale(1.06, .88); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes float {
+    0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+    18% { transform: translate(var(--sway), -50px) scale(1.1); opacity: 1; }
+    65% { opacity: 1; }
+    100% { transform: translate(calc(var(--sway) * -1), -330px) scale(1); opacity: 0; }
+}

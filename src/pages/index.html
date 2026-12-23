@@ -15,7 +15,7 @@
     <div class="screen handset"><img src="/images/phone/home.webp" alt="Home on a phone, with Continue Watching and Picked for you" width="600" height="1334"></div>
     <div class="screen tv"><img src="/images/tv/home.webp" alt="One Piece in the spotlight on a TV" width="1280" height="720"></div>
     <div class="screen pc"><img src="/images/desktop/home.webp" alt="Home on a computer, with a row of trending shows" width="1600" height="960"></div>
-    <img class="hat" src="/images/brand/hat.webp" alt="" width="855" height="515">
+    <button class="hat hat-btn" type="button" aria-label="Toss the hat"><img src="/images/brand/hat.webp" alt="" width="855" height="515"></button>
   </div>
 </section>
 
@@ -131,3 +131,23 @@
     </div>
   </div>
 </section>
+
+<script>
+const hat = document.querySelector('.hat-btn');
+hat.addEventListener('click', () => hat.classList.add('toss'));
+hat.addEventListener('animationend', (e) => { if (e.animationName === 'toss') hat.classList.remove('toss'); });
+
+// The party's reactions go up once, when the chat is on screen.
+const party = document.querySelector('.together .tall');
+new IntersectionObserver((seen, io) => {
+  if (!seen[0].isIntersecting) return;
+  io.disconnect();
+  [...'😂🔥😍😱🔥'].forEach((emoji, i) => {
+    const el = Object.assign(document.createElement('span'), { className: 'react go', textContent: emoji });
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = `left:${[12, 62, 36, 74, 22][i]}%;--wait:${i * 0.22}s;--sway:${i % 2 ? 16 : -16}px`;
+    el.addEventListener('animationend', () => el.remove());
+    party.append(el);
+  });
+}, { threshold: 0.6 }).observe(party);
+</script>
