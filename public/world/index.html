@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Around the world | Tsuzuku</title>
+<meta name="description" content="A globe with a dot for every phone and TV that plays Tsuzuku, and what they all watch.">
+<link rel="canonical" href="https://nani-me-website.vercel.app/world/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Around the world | Tsuzuku">
+<meta property="og:description" content="A globe with a dot for every phone and TV that plays Tsuzuku, and what they all watch.">
+<meta property="og:url" content="https://nani-me-website.vercel.app/world/">
+<meta property="og:image" content="https://nani-me-website.vercel.app/images/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/images/brand/favicon.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dela.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/zen-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/zen-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/zen-700.woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/world.css">
+<link rel="modulepreload" href="/js/world/geo.js">
+</head>
+<body class="page-world">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Tsuzuku home">
+    <img src="/images/brand/hat.webp" alt="" width="855" height="515">
+    <img src="/images/brand/wordmark.webp" alt="Tsuzuku" width="688" height="178">
+  </a>
+  <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  <nav class="site-nav" id="menu" popover aria-label="Main">
+    <a href="/android-tv/">TV</a>
+    <a href="/desktop/">Computer</a>
+    <a href="/whats-new/">What’s new</a>
+    <a href="/roadmap/">Roadmap</a>
+    <a href="/world/" aria-current="page">World</a>
+    <span class="icons">
+      <a href="https://discord.gg/pT3MxSY9yd" aria-label="Discord" title="Discord"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      <a href="https://github.com/Syha-01/Tsuzuku" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </span>
+  </nav>
+  <a class="btn btn-red btn-small" href="/#get">Download</a>
+</header>
+<main id="main">
+<div class="seek" aria-hidden="true"><i></i><b></b></div>
+
+<section class="world" id="map">
+  <div class="intro">
+    <h1>Tsuzuku around the world</h1>
+    <p>Every dot is a phone or TV that plays Tsuzuku. So far there are <b id="counted">824</b> on the map, in 90 countries.</p>
+    <p class="fine">Countries have been counted since 17 December, so it’s still filling up.</p>
+  </div>
+  <div class="globe" id="globe">
+    <canvas tabindex="0" role="img" aria-label="A globe. The countries where Tsuzuku is watched are white, with a red dot for each phone or TV. Drag it, or use the arrow keys, to turn it."></canvas>
+    <button class="hat hat-btn" type="button" aria-label="Toss the hat"><img src="/images/brand/hat.webp" alt="" width="855" height="515"></button>
+    <p class="tip" aria-hidden="true"></p>
+    <p class="says" aria-live="polite"></p>
+  </div>
+  <div class="places">
+    <ol id="places"></ol>
+    <div class="rest" id="rest"></div>
+  </div>
+</section>
+
+<section class="band clock" id="hours">
+  <div class="intro">
+    <h2>It’s always 10 PM somewhere</h2>
+    <p>More episodes end then than in any other hour, by the watcher’s own clock. 5 AM is the quietest.</p>
+  </div>
+  <figure>
+    <svg id="day" role="img" aria-label="Episodes finished in each hour of the day. They climb through the evening to a peak at 10 PM and fall to the lowest at 5 AM."></svg>
+    <figcaption id="now"></figcaption>
+  </figure>
+</section>
+
+<section class="paper" id="growth">
+  <div class="big">
+    <h2>27,765 hours</h2>
+    <p>That’s how much anime everyone has watched since 17 October. One person would need 3 years and 61 days, without sleeping.</p>
+  </div>
+  <figure>
+    <svg id="line" role="img" aria-label="Hours watched each day, from 86 on the first full day to a record of 735 on 22 December."></svg>
+    <p class="read" aria-hidden="true"></p>
+  </figure>
+</section>
+
+<section class="band" id="shows">
+  <div class="intro">
+    <h2>What everyone is watching</h2>
+    <p>The ten shows the most people have opened, out of 2,027.</p>
+  </div>
+  <ol class="posters" id="posters"></ol>
+</section>
+
+<section class="band" id="race">
+  <div class="intro">
+    <h2>The race for number one</h2>
+    <p>Places by week, for the shows on top now. Overgeared passed Black Clover at the end of November and has stayed ahead since.</p>
+  </div>
+  <div class="race"><svg id="lanes" role="img" aria-label="Where the top shows placed each week. Overgeared is first, ahead of Black Clover Season 2."></svg><ol id="ends"></ol></div>
+</section>
+
+<section class="band taste" id="taste">
+  <div>
+    <h2>Mostly action</h2>
+    <p>How many episodes have each genre. Most shows have a few.</p>
+    <ul id="genres"></ul>
+  </div>
+  <div>
+    <h2>One in five on a TV</h2>
+    <p>The other four are on a phone or a computer.</p>
+    <svg class="screens" viewBox="0 0 500 250" role="img" aria-label="One TV and four phones">
+      <g fill="none" stroke="var(--line)" stroke-width="3"><rect x="1.5" y="42" width="258" height="152" rx="12" fill="var(--red)" stroke="var(--paper)" stroke-width="6"/><path d="M86 226l10-28M175 226l-10-28" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/></g>
+      <g fill="var(--coal)" stroke="var(--smoke)" stroke-width="3"><rect x="292" y="118" width="44" height="92" rx="9"/><rect x="345" y="118" width="44" height="92" rx="9"/><rect x="398" y="118" width="44" height="92" rx="9"/><rect x="451" y="118" width="44" height="92" rx="9"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="get crowd" id="everyone">
+  <h2>All 1,370 of us</h2>
+  <p>One dot each, by hours watched. Half of us are past 7 hours.</p>
+  <canvas id="crowd" role="img" aria-label="One dot for each person, from under half an hour to several hundred hours. Most are between 1 and 30 hours."></canvas>
+  <div class="btns"><a class="btn" href="/#get">Download Tsuzuku</a></div>
+  <p class="fine">Counted from 17 October to 23 December 2026, without names. A country is named once it has three. Where a dot sits inside its country is random. To leave the map, turn off Count my country in Settings › Privacy. <a href="/privacy/">What Tsuzuku keeps</a></p>
+</section>
+<script type="module" src="/js/world/world.js"></script>
+
+</main>
+<footer class="site-foot">
+  <img class="foot-hat" src="/images/brand/hat.webp" alt="" width="855" height="515" loading="lazy">
+  <nav aria-label="Apps">
+    <h2>Apps</h2>
+    <a href="/#get">Phone</a>
+    <a href="/android-tv/">TV</a>
+    <a href="/desktop/">Computer</a>
+  </nav>
+  <nav aria-label="Updates">
+    <h2>Updates</h2>
+    <a href="/whats-new/">What’s new</a>
+    <a href="/roadmap/">Roadmap</a>
+    <a href="https://github.com/Syha-01/Tsuzuku/releases">All releases</a>
+  </nav>
+  <nav aria-label="Community">
+    <h2>Community</h2>
+    <span class="icons">
+      <a href="https://discord.gg/pT3MxSY9yd" aria-label="Discord" title="Discord"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      <a href="https://github.com/Syha-01/Tsuzuku" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </span>
+    <a href="/world/" aria-current="page">Around the world</a>
+    <a href="https://paypal.me/Dtmartin7">Support Tsuzuku</a>
+  </nav>
+  <nav aria-label="Legal">
+    <h2>Legal</h2>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </nav>
+</footer>
+</body>
+</html>

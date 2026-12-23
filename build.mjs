@@ -25,6 +25,9 @@ for (const [app, r] of Object.entries(rel)) {
     vars[`${app}.notes`] = `${FILES}/tag/${r.tag}`;
 }
 
+// The numbers on /world/, written by ~/tsuzuku-year/world/data.py.
+for (const [k, v] of Object.entries(JSON.parse(readFileSync(at('world.json'), 'utf8')))) vars[`world.${k}`] = v;
+
 const fill = (s, extra = {}) => s.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
     const v = extra[k] ?? vars[k];
     if (v === undefined) throw new Error(`nothing to put in {{${k}}}`);

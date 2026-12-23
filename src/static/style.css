@@ -222,6 +222,14 @@ figcaption { padding: 12px 2px 0; font-size: 15px; }
     .site-foot { grid-template-columns: 1fr 1fr; }
     .foot-hat { grid-column: 1 / -1; }
 }
+/* The narrowest phones: the button sat on the end of the name. */
+@media (max-width: 380px) {
+    .site-head { gap: 8px; }
+    .brand { gap: 6px; }
+    .brand img:first-child { width: 32px; }
+    .brand img:last-child { width: 70px; }
+    .btn-small, .menu-btn { padding-inline: 13px; }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 
