@@ -83,7 +83,7 @@ const R2 = 'https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates';
 // The same files on our own server, for when R2 is down: put it on the next line,
 // build and push, and every phone is on it, updates already out included.
 const ORACLE = 'https://40-233-2-230.sslip.io/updates';
-const UPDATES = ORACLE;
+const UPDATES = R2;
 // The files are big and carry their own hash, so these are only pointed at.
 redirects.push({ source: '/updates/assets/:name([0-9a-f]{64})', destination: `${UPDATES}/assets/:name`, permanent: false });
 rewrites.push({

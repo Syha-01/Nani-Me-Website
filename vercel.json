@@ -96,7 +96,7 @@
     },
     {
       "source": "/updates/assets/:name([0-9a-f]{64})",
-      "destination": "https://40-233-2-230.sslip.io/updates/assets/:name",
+      "destination": "https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates/assets/:name",
       "permanent": false
     }
   ],
@@ -126,7 +126,7 @@
           "value": "(?<runtime>[0-9a-f]{40})"
         }
       ],
-      "destination": "https://40-233-2-230.sslip.io/updates/:runtime/manifest"
+      "destination": "https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates/:runtime/manifest"
     }
   ],
   "headers": [
