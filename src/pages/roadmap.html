@@ -1,0 +1,49 @@
+<!--{"title":"Roadmap | Tsuzuku","description":"See what’s being fixed, what comes next and what isn’t planned, from your reports and requests.","head":"<link rel=\"stylesheet\" href=\"/roadmap.css\">"}-->
+<div class="wrap">
+  <header>
+    <h1>What’s coming</h1>
+    <p>These are the bugs and requests you’ve sent from the app and on Discord. Things near the top get done first. If you sent something from the app, search for your username.</p>
+    <p class="stamp">Updated 23 December 2026.</p>
+  </header>
+
+  <div class="tools" id="tools">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Which app">
+        <button type="button" data-app="all" aria-pressed="true">All</button>
+        <button type="button" data-app="phone" aria-pressed="false">Phone</button>
+        <button type="button" data-app="tv" aria-pressed="false">TV</button>
+        <button type="button" data-app="atlas" aria-pressed="false">Atlas</button>
+      </div>
+      <label class="find">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search, or your username" aria-label="Search this page" autocomplete="off">
+        <button type="button" class="x" id="clear-q" aria-label="Clear search" hidden>×</button>
+      </label>
+      <button type="button" class="more" id="more" aria-expanded="false" aria-controls="panel">
+        Filters <span class="dot" id="count" hidden></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="panel" id="panel" hidden>
+      <div class="row"><span>Status</span><div class="chips-f" id="f-status"></div></div>
+      <div class="row"><span>Area</span><div class="chips-f" id="f-area"></div></div>
+      <div class="row"><span>From</span><div class="chips-f" id="f-from"></div></div>
+    </div>
+  </div>
+
+  <p class="status" id="status" aria-live="polite"></p>
+  <div id="groups"></div>
+  <div class="none" id="none" hidden>
+    <p>Nothing matches these filters.</p>
+    <p>If it&rsquo;s something you sent and it isn&rsquo;t here, send it again from Settings › Contact the developer.</p>
+  </div>
+
+  <div class="ask">
+    <h2>Something missing?</h2>
+    <p>Send it from Settings › Contact the developer, or post it on <a href="{{discord}}">Discord</a>. For a bug, say which show, episode and server it was.</p>
+    <p>To get fixes as they come out, open Settings › App › Check for update.</p>
+  </div>
+</div>
+<button type="button" class="up" id="up" aria-label="Back to the top" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<script src="/js/roadmap-items.js"></script>
+<script src="/js/roadmap.js"></script>

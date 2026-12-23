@@ -1,0 +1,93 @@
+// Fills src/pages into src/layout.html and writes public/ and vercel.json.
+// A release only touches releases.json: every page and short link reads it.
+
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const at = (...p) => join(root, ...p);
+const SITE = 'https://nani-me-website.vercel.app';
+const FILES = 'https://github.com/Syha-01/Tsuzuku/releases';
+
+const rel = JSON.parse(readFileSync(at('releases.json'), 'utf8'));
+const vars = {
+    discord: 'https://discord.gg/pT3MxSY9yd',
+    github: 'https://github.com/Syha-01/Tsuzuku',
+    support: 'https://paypal.me/Dtmartin7',
+    site: SITE,
+};
+for (const [app, r] of Object.entries(rel)) {
+    for (const [k, v] of Object.entries(r)) vars[`${app}.${k}`] = v;
+    vars[`${app}.notes`] = `${FILES}/tag/${r.tag}`;
+}
+
+const fill = (s, extra = {}) => s.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
+    const v = extra[k] ?? vars[k];
+    if (v === undefined) throw new Error(`nothing to put in {{${k}}}`);
+    return v;
+});
+
+rmSync(at('public'), { recursive: true, force: true });
+cpSync(at('src/static'), at('public'), { recursive: true });
+
+const layout = readFileSync(at('src/layout.html'), 'utf8');
+const pages = [];
+for (const f of readdirSync(at('src/pages'))) {
+    const raw = readFileSync(at('src/pages', f), 'utf8');
+    const head = raw.match(/^<!--(\{[\s\S]*?\})-->\n/);
+    if (!head) throw new Error(`${f} has no header`);
+    const meta = { head: '', ...JSON.parse(head[1]) };
+    const name = f.replace('.html', '');
+    const path = name === 'index' ? '/' : `/${name}/`;
+    let html = layout.replace('{{body}}', () => raw.slice(head[0].length));
+    html = fill(html, { ...meta, path, name });
+    html = html.replaceAll(`<a href="${path}"`, `<a href="${path}" aria-current="page"`);
+    const out = name === 'index' || name === '404' ? at('public', `${name}.html`) : at('public', name, 'index.html');
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, html);
+    pages.push([f, html]);
+}
+
+// Installed apps, the Discord bot and old posts open these, so they stay.
+const go = {
+    '/apk': `${FILES}/download/${rel.phone.tag}/${rel.phone.file}`,
+    '/apk-universal': `${FILES}/download/${rel.phone.tag}/${rel.phone.universalFile}`,
+    '/tv': `${FILES}/download/${rel.tv.tag}/${rel.tv.file}`,
+    '/atlas': vars['atlas.notes'],
+    '/tsuzuku/7': '/whats-new/',
+    '/tsuzuku/tv': '/android-tv/',
+    '/tsuzuku/roadmap': '/roadmap/',
+};
+const redirects = Object.entries(go).flatMap(([source, destination]) =>
+    [source, `${source}/`].map((s) => ({ source: s, destination, permanent: false })));
+redirects.push({ source: '/tsuzuku', destination: '/', permanent: false });
+redirects.push({ source: '/tsuzuku.html', destination: '/', permanent: false });
+redirects.push({ source: '/tsuzuku-new.html', destination: '/', permanent: false });
+// Everything else under the old folder, bar the two pages Google's sign-in
+// review has on file, which still answer at the address it was given.
+redirects.push({ source: '/tsuzuku/:path((?!privacy|terms).*)', destination: '/', permanent: false });
+const rewrites = ['privacy', 'terms'].flatMap((p) =>
+    [`/tsuzuku/${p}`, `/tsuzuku/${p}/`].map((source) => ({ source, destination: `/${p}/index.html` })));
+
+writeFileSync(at('vercel.json'), JSON.stringify({
+    framework: null, buildCommand: '', installCommand: '', outputDirectory: 'public', redirects, rewrites,
+}, null, 2) + '\n');
+
+// A link to nothing stops the build.
+const bad = [];
+for (const [f, html] of pages) {
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+        const [p, hash] = url.split('#');
+        if (go[p.replace(/\/$/, '')]) continue;
+        const file = p.endsWith('/') ? at('public', p, 'index.html') : at('public', p);
+        if (!existsSync(file)) bad.push(`${f}: ${url}`);
+        else if (hash && !readFileSync(file, 'utf8').includes(`id="${hash}"`)) bad.push(`${f}: ${url}`);
+    }
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${id}"`)) bad.push(`${f}: #${id}`);
+}
+if (bad.length) {
+    console.error(`Broken links:\n${bad.join('\n')}`);
+    process.exit(1);
+}
+console.log(`${pages.length} pages, ${redirects.length} redirects`);

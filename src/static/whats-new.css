@@ -1,0 +1,17 @@
+.jump { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0; list-style: none; font-weight: 700; }
+.log article { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 48px; padding: 40px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+.log article:last-child { border-bottom: 0; }
+.log header { display: grid; gap: 6px; align-content: start; justify-items: start; position: sticky; top: 100px; align-self: start; }
+.log header h3 { font: 400 40px/1 var(--display); }
+.log header .btn { margin-top: 10px; }
+.log ul { padding: 0; list-style: none; display: grid; gap: 14px; align-content: start; max-width: 42em; }
+.log > p { padding-top: 32px; }
+.strip { display: flex; gap: 16px; margin-top: 32px; padding-bottom: 14px; overflow-x: auto; scrollbar-color: var(--line) transparent; }
+.strip .shot { flex: none; height: 440px; }
+.strip .shot img { height: 100%; width: auto; max-width: none; }
+.strip .shot.tall { border-radius: 20px; }
+@media (max-width: 700px) {
+    .log article { grid-template-columns: minmax(0, 1fr); }
+    .log header { position: static; }
+    .strip .shot { height: 360px; }
+}

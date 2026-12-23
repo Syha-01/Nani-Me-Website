@@ -1,45 +1,9 @@
 {
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
   "redirects": [
-    {
-      "source": "/tsuzuku.html",
-      "destination": "/tsuzuku/",
-      "permanent": false
-    },
-    {
-      "source": "/tsuzuku-new.html",
-      "destination": "/tsuzuku/",
-      "permanent": false
-    },
-    {
-      "source": "/tsuzuku/4",
-      "destination": "/tsuzuku/",
-      "permanent": false
-    },
-    {
-      "source": "/tsuzuku/4/",
-      "destination": "/tsuzuku/",
-      "permanent": false
-    },
-    {
-      "source": "/tsuzuku/4-1",
-      "destination": "/tsuzuku/",
-      "permanent": false
-    },
-    {
-      "source": "/tsuzuku/4-1/",
-      "destination": "/tsuzuku/",
-      "permanent": false
-    },
-    {
-      "source": "/tv",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.4.7/tsuzuku-tv-v4.4.7.apk",
-      "permanent": false
-    },
-    {
-      "source": "/tv/",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.4.7/tsuzuku-tv-v4.4.7.apk",
-      "permanent": false
-    },
     {
       "source": "/apk",
       "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/v7.5.0/tsuzuku-v7.5.0-arm64.apk",
@@ -61,6 +25,16 @@
       "permanent": false
     },
     {
+      "source": "/tv",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.4.7/tsuzuku-tv-v4.4.7.apk",
+      "permanent": false
+    },
+    {
+      "source": "/tv/",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/download/tv-v4.4.7/tsuzuku-tv-v4.4.7.apk",
+      "permanent": false
+    },
+    {
       "source": "/atlas",
       "destination": "https://github.com/Syha-01/Tsuzuku/releases/tag/atlas-v1.8.0-beta-1",
       "permanent": false
@@ -69,17 +43,74 @@
       "source": "/atlas/",
       "destination": "https://github.com/Syha-01/Tsuzuku/releases/tag/atlas-v1.8.0-beta-1",
       "permanent": false
+    },
+    {
+      "source": "/tsuzuku/7",
+      "destination": "/whats-new/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku/7/",
+      "destination": "/whats-new/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku/tv",
+      "destination": "/android-tv/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku/tv/",
+      "destination": "/android-tv/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku/roadmap",
+      "destination": "/roadmap/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku/roadmap/",
+      "destination": "/roadmap/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku-new.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tsuzuku/:path((?!privacy|terms).*)",
+      "destination": "/",
+      "permanent": false
     }
   ],
-  "headers": [
+  "rewrites": [
     {
-      "source": "/player-ywocs9tb/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
+      "source": "/tsuzuku/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/tsuzuku/privacy/",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/tsuzuku/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/tsuzuku/terms/",
+      "destination": "/terms/index.html"
     }
   ]
 }
