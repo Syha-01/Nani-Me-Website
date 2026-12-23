@@ -9,11 +9,11 @@
     "universalFile": "tsuzuku-v7.5.0-universal.apk"
   },
   "tv": {
-    "version": "4.4.7",
-    "date": "22 December 2026",
+    "version": "4.4.8",
+    "date": "23 December 2026",
     "size": "20 MB",
-    "tag": "tv-v4.4.7",
-    "file": "tsuzuku-tv-v4.4.7.apk",
+    "tag": "tv-v4.4.8",
+    "file": "tsuzuku-tv-v4.4.8.apk",
     "code": "7015217"
   },
   "atlas": {
