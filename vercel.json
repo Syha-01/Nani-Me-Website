@@ -93,6 +93,11 @@
       "source": "/tsuzuku/:path((?!privacy|terms).*)",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/updates/assets/:name([0-9a-f]{64})",
+      "destination": "https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates/assets/:name",
+      "permanent": false
     }
   ],
   "rewrites": [

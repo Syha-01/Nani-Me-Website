@@ -79,7 +79,13 @@ const rewrites = ['privacy', 'terms'].flatMap((p) =>
 // runtime. The address is in the APK for good; where it leads can change.
 // Fetched rather than redirected to: the app refuses a reply that doesn't name
 // its protocol, and the bucket can't add a header.
-const UPDATES = 'https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates';
+const R2 = 'https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates';
+// The same files on our own server, for when R2 is down: put it on the next line,
+// build and push, and every phone is on it, updates already out included.
+const ORACLE = 'https://40-233-2-230.sslip.io/updates';
+const UPDATES = R2;
+// The files are big and carry their own hash, so these are only pointed at.
+redirects.push({ source: '/updates/assets/:name([0-9a-f]{64})', destination: `${UPDATES}/assets/:name`, permanent: false });
 rewrites.push({
     source: '/updates',
     has: [{ type: 'header', key: 'expo-runtime-version', value: '(?<runtime>[0-9a-f]{40})' }],
