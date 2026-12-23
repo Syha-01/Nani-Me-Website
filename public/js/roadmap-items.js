@@ -24,7 +24,6 @@ const ITEMS = [
   { s: 'done', on: ['phone'], a: 'chat', by: ['Ayanakoji1225'], t: 'Chat notifications', x: 'Messages, replies and party invites reach you with the app closed. Tsuzuku 7.5.' },
   { s: 'done', on: ['tv'], a: 'app', d: 1, t: 'Slow after clearing storage', x: 'Video no longer lands in the picture cache, and clearing pictures no longer holds up the remote. TV 4.1.19.' },
   { s: 'done', on: ['tv'], a: 'sources', d: 1, t: 'Spanish source missing on Mi Box S', x: 'AnimeAV1 is AV1 video, which some boxes can’t play; Settings now says so and TioAnime plays instead. TV 4.1.19.' },
-  { s: 'now', on: ['atlas'], a: 'player', d: 1, t: 'No subtitles on an English dub', x: 'English subtitles don’t show over an English dub on Unique Stream, and on Re:ANIME too. The Promised Neverland is the example.' },
 
   // Next up
   { s: 'next', on: ['phone'], a: 'player', by: ['Gojosenseir7'], d: 1, n: 3, t: 'Picture-in-picture by itself', x: 'Leave the app while an episode plays and it carries on in a small window, without pressing anything. With a switch to turn it off.' },
@@ -34,7 +33,6 @@ const ITEMS = [
   { s: 'done', on: ['phone', 'tv'], a: 'app', by: ['Ayanakoji1225'], t: 'Your phone as the TV’s remote', x: 'Pause and scan the code in the corner; the phone changes the episode, server, quality, subtitles and audio. TV 4.1.19.' },
   { s: 'next', on: ['phone'], a: 'chat', t: 'Chat rules', x: 'A short set of rules to read and agree to before your first message, so everyone knows where the line is.' },
   { s: 'next', on: ['atlas'], a: 'player', d: 1, t: 'Dubtitles named as such', x: 'Subtitles written to match the dub’s words get their own label, so you know which to pick.' },
-  { s: 'next', on: ['atlas'], a: 'app', d: 1, t: 'Out of beta', x: 'A stable release once testers’ reports are fixed, checked on more Windows PCs.' },
 
   // Planned
   { s: 'plan', on: ['phone'], a: 'lists', d: 1, t: 'Back to Watching when a new episode is out', x: 'A show you’ve caught up on returns to Watching when its next episode airs.' },
@@ -88,7 +86,7 @@ const ITEMS = [
   { s: 'there', on: ['phone'], a: 'social', by: ['QuiteRonin459'], t: 'Add a friend by name', x: 'They need to have joined the rankings first.', w: 'Rankings › Friends › Follow someone by name' },
   { s: 'there', on: ['phone'], a: 'social', by: ['Antheamelete'], t: 'Share your monthly wrap', x: 'Made for you when each month ends.', w: 'Rankings, then Story at the top' },
   { s: 'there', on: ['phone'], a: 'player', d: 1, t: 'Hold to pause', x: 'Hold the video to stop it while you read a line.', w: 'Settings › Playback › Holding the video' },
-  { s: 'there', on: ['atlas'], a: 'app', d: 1, t: 'Tsuzuku on a computer', x: 'Tsuzuku Atlas is in beta for Windows 10 and 11 and Linux.', w: 'The Beta channel on Discord' },
+  { s: 'there', on: ['atlas'], a: 'app', d: 1, t: 'Tsuzuku on a computer', x: 'Tsuzuku Atlas, for Windows 10 and 11 and Linux.', w: 'nani-me-website.vercel.app/desktop' },
 
   // Done recently
   { s: 'done', on: ['tv'], a: 'player', d: 1, t: 'Subtitles over the seek bar', x: 'With the side panel open, or while seeking, subtitles sat on the timeline or the previews. The timeline now stops at the panel too. TV 4.1.16.' },
@@ -115,6 +113,10 @@ const ITEMS = [
   { s: 'done', on: ['phone'], a: 'downloads', by: ['MELI'], t: 'Faster downloads', x: 'Every episode used to wait on a “fast download” try before a byte came down. That step is gone; downloads go straight to the servers.' },
   { s: 'done', on: ['phone'], a: 'lists', by: ['Ayanakoji1225'], t: 'Finished seasons leave Continue Watching', x: 'A last episode closed during its ending counts as watched, so the season leaves the row.' },
   { s: 'done', on: ['phone'], a: 'lists', by: ['AlexGM'], t: 'Episode count saves on Back', x: 'Closing the keyboard with Back saves the number instead of leaving it highlighted.' },
+  { s: 'done', on: ['atlas'], a: 'app', d: 1, t: 'Out of beta', x: 'The first stable Atlas. Atlas 1.10.0.' },
+  { s: 'done', on: ['atlas'], a: 'player', d: 1, t: 'No subtitles on an English dub', x: 'English subtitles show over an English dub. Atlas 1.10.0.' },
+  { s: 'done', on: ['atlas'], a: 'player', by: ['ozlerkun'], d: 1, t: 'Servers to try first', x: 'Your own order of servers, in Settings. Atlas 1.10.0.' },
+  { s: 'done', on: ['atlas'], a: 'player', d: 1, t: 'Your own keyboard shortcuts', x: 'In Settings, or in a text file written like mpv’s. Atlas 1.10.0.' },
   { s: 'done', on: ['atlas'], a: 'app', d: 1, t: 'The phone app on your computer', x: 'Atlas 1.2.0 beta: chat, rankings, the shop, watch parties, downloads, the monthly wrap and episode reminders.' },
   { s: 'done', on: ['atlas'], a: 'lists', d: 1, t: 'Sign in on the Atlas', x: 'Tsuzuku, AniList or MyAnimeList, with your lists kept in step everywhere. Atlas 1.1.0 beta.' },
   { s: 'done', on: ['atlas'], a: 'app', d: 1, t: 'Windows black screen and the pause button', x: 'The first Windows build opened to nothing, and the pause icon was squashed. Both fixed.' },
