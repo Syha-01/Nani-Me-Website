@@ -70,6 +70,15 @@ redirects.push({ source: '/tsuzuku-new.html', destination: '/', permanent: false
 // Everything else under the old folder, bar the two pages Google's sign-in
 // review has on file, which still answer at the address it was given.
 redirects.push({ source: '/tsuzuku/:path((?!privacy|terms).*)', destination: '/', permanent: false });
+// Phones from 7.6 on ask here for updates and are sent to the file for their
+// own runtime. The address is in the APK for good; where it leads can change.
+const UPDATES = 'https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates';
+redirects.push({
+    source: '/updates',
+    has: [{ type: 'header', key: 'expo-runtime-version', value: '(?<runtime>[0-9a-f]{40})' }],
+    destination: `${UPDATES}/:runtime/manifest`,
+    permanent: false,
+});
 const rewrites = ['privacy', 'terms'].flatMap((p) =>
     [`/tsuzuku/${p}`, `/tsuzuku/${p}/`].map((source) => ({ source, destination: `/${p}/index.html` })));
 

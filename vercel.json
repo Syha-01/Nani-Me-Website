@@ -93,6 +93,18 @@
       "source": "/tsuzuku/:path((?!privacy|terms).*)",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/updates",
+      "has": [
+        {
+          "type": "header",
+          "key": "expo-runtime-version",
+          "value": "(?<runtime>[0-9a-f]{40})"
+        }
+      ],
+      "destination": "https://pub-994e0009e900477d8219e35d1b211787.r2.dev/updates/:runtime/manifest",
+      "permanent": false
     }
   ],
   "rewrites": [
