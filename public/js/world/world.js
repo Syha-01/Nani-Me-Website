@@ -87,7 +87,7 @@ const scatter = (c, n) => {
 };
 
 /* ── the globe ── */
-const box = $('globe'), cv = box.querySelector('canvas'), cx = cv.getContext('2d'), hat = box.querySelector('.hat'), tip = box.querySelector('.tip'), says = $('says');
+const box = $('globe'), cv = box.querySelector('canvas'), cx = cv.getContext('2d'), tip = box.querySelector('.tip'), says = $('says');
 const proj = geoOrthographic().clipAngle(90); // only to ask what's under the pointer
 
 // Drawing goes round d3: it re-cuts every outline each frame, 25 ms of it on a
@@ -130,30 +130,18 @@ const trace = ({ v, mid, wide }, k) => {
     }
 };
 const HOME = { lon: 82, lat: 16, z: 1 };
-const view = { ...HOME, lon: still ? HOME.lon : 20 };
-let W = 0, H = 0, R = 0, X = 0, Y = 0, dots = [], lit = new Set(), picked = null, glow = 0, sea, shade, rim, spark;
+const view = { ...HOME, lon: still ? HOME.lon : -20 };
+let W = 0, H = 0, R = 0, X = 0, Y = 0, dots = [], lit = new Set(), picked = null;
 
 const size = () => {
     const b = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), foot = 74;
     W = b.width; H = b.height;
     cv.width = W * dpr; cv.height = H * dpr;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // The hat needs the room over it, the words the room under.
-    R = Math.min(W * (narrow() ? 0.43 : 0.47), (H - foot - 14) / 2.4);
-    X = W / 2; Y = H - foot - R - Math.max(0, (H - foot - R * 2.4) / 2);
-    hat.style.width = `${R * 0.94}px`;
-    const wash = (x, y, r, stops) => { const g = cx.createRadialGradient(x, y, 0, x, y, r); stops.forEach(([at, c]) => g.addColorStop(at, c)); return g; };
-    // Light from the upper left: the sea, then a shadow over sea and land.
-    sea = wash(X - R * 0.35, Y - R * 0.4, R * 1.6, [[0, '#2A2320'], [0.55, '#151110'], [1, '#080606']]);
-    shade = wash(X - R * 0.35, Y - R * 0.4, R * 1.62, [[0.3, 'rgb(8 4 4 / 0)'], [0.75, 'rgb(8 4 4 / .38)'], [1, 'rgb(8 4 4 / .78)']]);
-    rim = wash(X, Y, R, [[0.86, 'rgb(255 214 200 / 0)'], [0.97, 'rgb(255 190 175 / .1)'], [1, 'rgb(255 205 190 / .3)']]);
-    // One light, drawn once and stamped.
-    const s = 48, c = document.createElement('canvas');
-    c.width = c.height = s;
-    const p = c.getContext('2d'), g = p.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-    [[0, 'rgb(255 250 240)'], [0.2, 'rgb(255 243 228)'], [0.28, 'rgb(255 200 170 / .5)'], [0.6, 'rgb(255 130 110 / .12)'], [1, 'rgb(255 110 95 / 0)']].forEach(([at, k]) => g.addColorStop(at, k));
-    p.fillStyle = g; p.fillRect(0, 0, s, s);
-    spark = c;
+    // The words need the room under it.
+    R = Math.min(W * (narrow() ? 0.46 : 0.495), (H - foot - (narrow() ? 4 : 34)) / 2);
+    X = W / 2; Y = (H - foot + (narrow() ? 4 : 34)) / 2;
+    says.style.top = `${Y + R + 18}px`;
     paint();
 };
 
@@ -161,87 +149,60 @@ const paint = () => {
     const k = R * view.z, map = view.z > 1.25 && fine ? fine : coarse;
     turn();
     cx.clearRect(0, 0, W, H);
-    // The globe's shadow on the red.
-    const under = cx.createRadialGradient(X, Y + R * 0.08, R * 0.9, X, Y + R * 0.08, Math.min(R * 1.16, W / 2));
-    under.addColorStop(0, 'rgb(60 4 12 / .5)'); under.addColorStop(1, 'rgb(60 4 12 / 0)');
-    cx.fillStyle = under; cx.fillRect(0, 0, W, H);
     cx.save();
-    cx.beginPath(); cx.arc(X, Y, R, 0, 7); cx.fillStyle = sea; cx.fill(); cx.clip();
+    cx.beginPath(); cx.arc(X, Y, R, 0, 7); cx.fillStyle = '#000'; cx.fill(); cx.clip();
     cx.beginPath(); for (const l of grid) trace(l, k);
-    cx.strokeStyle = 'rgb(243 240 235 / .055)'; cx.lineWidth = 1; cx.stroke();
+    cx.strokeStyle = 'rgb(243 240 235 / .1)'; cx.lineWidth = 1; cx.stroke();
     const draw = (test, fill) => {
         cx.beginPath();
         for (const [id, rings] of map) if (test(id)) for (const r of rings) trace(r, k);
-        cx.fillStyle = fill; cx.fill(); cx.strokeStyle = 'rgb(12 8 7 / .8)'; cx.lineWidth = 0.8; cx.lineJoin = 'round'; cx.stroke();
+        cx.fillStyle = fill; cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 0.9; cx.lineJoin = 'round'; cx.stroke();
     };
-    draw((c) => !lit.has(c), '#3B3431');
-    draw((c) => lit.has(c) && c !== picked, '#6A5D57');
-    if (picked) draw((c) => c === picked, '#BE2838');
-    cx.fillStyle = shade; cx.fillRect(X - R, Y - R, R * 2, R * 2);
-    // The hat's shadow falls on what's under it.
-    const cap = cx.createRadialGradient(0, 0, 0, 0, 0, R * 0.52);
-    cap.addColorStop(0, 'rgb(0 0 0 / .75)'); cap.addColorStop(1, 'rgb(0 0 0 / 0)');
-    cx.save(); cx.translate(X - R * 0.1, Y - R * 0.86); cx.rotate(-0.12); cx.scale(1, 0.42); cx.fillStyle = cap; cx.fillRect(-R, -R, R * 2, R * 2); cx.restore();
+    draw((c) => !lit.has(c), '#3A3532');
+    draw((c) => lit.has(c) && c !== picked, picked ? '#A49E97' : PAPER);
+    if (picked) draw((c) => c === picked, PAPER);
     // Smaller as they fill up.
-    const r = clamp(R / 66, 3, 5) * (0.55 + 0.45 * view.z) * clamp(Math.sqrt(1000 / dots.length), 0.5, 1);
-    for (const [, c, v, born] of dots) {
-        const face = v[0] * C[0] + v[1] * C[1] + v[2] * C[2];
-        if (face < 0.04) continue;
-        const on = clamp((glow - born) * 3), x = X + (v[0] * E[0] + v[1] * E[1]) * k, y = Y - (v[0] * N[0] + v[1] * N[1] + v[2] * N[2]) * k;
-        if (!on || Math.hypot(x - X, y - Y) > R + r) continue;
-        cx.globalAlpha = on * clamp(face * 3.4) * (picked && c !== picked ? 0.5 : 1);
-        const d = r * (1 + 0.9 * (1 - on));
-        cx.drawImage(spark, x - d, y - d, d * 2, d * 2);
+    const r = clamp(R / 175, 1.3, 2.3) * (0.72 + 0.28 * view.z) * clamp(Math.sqrt(1000 / dots.length), 0.45, 1);
+    cx.beginPath();
+    for (const [, , v] of dots) {
+        if (v[0] * C[0] + v[1] * C[1] + v[2] * C[2] < 0.07) continue;
+        const x = X + (v[0] * E[0] + v[1] * E[1]) * k, y = Y - (v[0] * N[0] + v[1] * N[1] + v[2] * N[2]) * k;
+        if (Math.hypot(x - X, y - Y) < R + r) { cx.moveTo(x + r, y); cx.arc(x, y, r, 0, 7); }
     }
-    cx.globalAlpha = 1;
-    // Too small to see turn red, so it gets a ring.
-    if (picked && !main(picked) && dots.length) {
+    cx.fillStyle = '#D01F33'; cx.fill();
+    // Too small to see turn white, so it gets a ring.
+    if (picked && !main(picked)) {
         const v = vec([data.info[picked][2], data.info[picked][1]]);
         cx.beginPath(); cx.arc(X + (v[0] * E[0] + v[1] * E[1]) * k, Y - (v[0] * N[0] + v[1] * N[1] + v[2] * N[2]) * k, 20, 0, 7);
-        cx.strokeStyle = '#FF6B73'; cx.lineWidth = 2; cx.stroke();
+        cx.strokeStyle = PAPER; cx.lineWidth = 2; cx.stroke();
     }
-    cx.fillStyle = rim; cx.fillRect(X - R, Y - R, R * 2, R * 2);
     cx.restore();
 };
 
-// The hat leans against the way the globe turns, then settles.
-let lean = 0, leanV = 0, push = 0;
-const wear = () => { hat.style.transform = `translate(${X - R * 0.56}px, ${Y - R * 1.37}px) rotate(${-7 + lean}deg)`; };
-
-// Left alone it drifts, slowly, and only while somebody can see it.
-const DRIFT = still ? 0 : 3.2;
-let trip = null, spin = [0, 0], held = false, running = false, prev = 0, seen = true, near = false, slow = 0;
+let trip = null, spin = [0, 0], held = false, running = false, prev = 0;
 const wake = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(step); } };
 const step = (now) => {
-    const dt = clamp((now - prev) / 1000, 0.001, 0.04), was = view.lon, idle = !trip && !held && !picked && !near;
+    const dt = clamp((now - prev) / 1000, 0.001, 0.04);
     prev = now;
-    glow = Math.min(2, glow + dt);
     if (trip) {
         const t = clamp((now - trip.t0) / trip.ms), k = ease(t);
         [view.lon, view.lat] = trip.way(k);
         view.z = Math.exp(mix(Math.log(trip.from.z), Math.log(trip.to.z), k)) * (1 - trip.dip * Math.sin(Math.PI * k));
         if (t >= 1) trip = null;
     } else if (!held) {
-        slow = mix(slow, idle ? DRIFT : 0, 1 - Math.exp(-dt * 2));
-        view.lon += (spin[0] + slow) * dt; view.lat = clamp(view.lat + spin[1] * dt, -75, 75);
+        view.lon += spin[0] * dt; view.lat = clamp(view.lat + spin[1] * dt, -75, 75);
         const drag = Math.exp(-dt * 2.6); spin[0] *= drag; spin[1] *= drag;
         if (Math.hypot(...spin) < 0.4) spin = [0, 0];
     }
-    const turned = ((view.lon - was + 540) % 360) - 180;
-    push = mix(push, clamp((turned / dt) * view.z * 0.07, -13, 13), 0.2);
-    leanV += ((push - lean) * 110 - leanV * 12) * dt; lean += leanV * dt;
-    paint(); wear();
-    running = seen && !document.hidden && (!!trip || held || glow < 2 || (idle && DRIFT > 0) || slow > 0.05 || spin[0] !== 0 || spin[1] !== 0 || Math.abs(lean) > 0.05 || Math.abs(leanV) > 0.4 || Math.abs(push) > 0.05);
+    paint();
+    running = !!trip || held || spin[0] !== 0 || spin[1] !== 0;
     if (running) requestAnimationFrame(step);
 };
-const watch = new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen) wake(); });
-watch.observe(box);
-document.addEventListener('visibilitychange', wake);
 const go = (to, ms = 1300) => {
     if (still) { Object.assign(view, to); paint(); return; }
     const a = [view.lon, view.lat], b = [to.lon, to.lat], far = geoDistance(a, b);
     trip = { from: { ...view }, to, way: far < 1e-6 ? () => b : geoInterpolate(a, b), t0: performance.now(), ms: ms * clamp(0.65 + far / 2.4, 0.65, 1.35), dip: clamp(far * 0.12, 0, 0.24) * (view.z + to.z > 2.4 ? 1 : 0) };
-    spin = [0, 0]; slow = 0;
+    spin = [0, 0];
     wake();
 };
 
@@ -249,10 +210,10 @@ const go = (to, ms = 1300) => {
 const seats = {};
 const seat = (c) => seats[c] ??= (() => {
     const m = main(c);
-    if (!m) return { lon: data.info[c][2], lat: data.info[c][1], z: 2.3 };
+    if (!m) return { lon: data.info[c][2], lat: data.info[c][1], z: 3 };
     const [lon, lat] = geoCentroid(m.shape), [[w, s], [e, n]] = geoBounds(m.shape);
     const wide = Math.max(geoDistance([lon, lat], [w, s]), geoDistance([lon, lat], [e, n]), 0.05);
-    return { lon, lat, z: clamp(0.5 / Math.sin(Math.min(wide, 1.4)), 1.1, 2.3) };
+    return { lon, lat, z: clamp(0.58 / Math.sin(Math.min(wide, 1.4)), 1.1, 3) };
 })();
 
 const list = $('places'), more = $('more'), FEW = 10;
@@ -268,17 +229,16 @@ const pick = (c) => {
     list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === picked));
     if (picked) {
         const n = places.find((p) => p[0] === c)[1];
-        tell(name(c), `${num(n)} lights${data.info[c][3] ? `, and it’s ${say(clockIn(c))} there` : ''}`);
+        tell(name(c), `${num(n)} dots${data.info[c][3] ? `, and it’s ${say(clockIn(c))} there` : ''}`);
         go(seat(c));
         const b = box.getBoundingClientRect();
         if (b.top < -b.height * 0.3) box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
-    } else { hint(); go({ lon: view.lon, lat: HOME.lat, z: 1 }); }
+    } else { hint(); go(HOME); }
 };
 const hint = () => tell('', 'Drag the globe, or pick a country');
 const fillPlaces = () => {
     lit = new Set(places.map(([c]) => c));
-    const rnd = seeded(77);
-    dots = places.flatMap(([c, n]) => scatter(c, n).map((p) => [p, c, vec(p), 0.25 + rnd() * 1.2]));
+    dots = places.flatMap(([c, n]) => scatter(c, n).map((p) => [p, c, vec(p)]));
     showPlaces();
     $('counted').textContent = num(places.reduce((s, p) => s + p[1], elsewhere));
 };
@@ -297,7 +257,7 @@ more.onclick = () => { all = !all; showPlaces(); };
 fillPlaces(); hint();
 
 let last = null, moved = 0;
-cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); held = true; trip = null; spin = [0, 0]; slow = 0; moved = 0; last = [e.clientX, e.clientY, performance.now()]; tip.classList.remove('on'); wake(); });
+cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); held = true; trip = null; spin = [0, 0]; moved = 0; last = [e.clientX, e.clientY, performance.now()]; tip.classList.remove('on'); wake(); });
 cv.addEventListener('pointermove', (e) => {
     if (!held) { if (e.pointerType === 'mouse') hover(e); return; }
     const now = performance.now(), k = 57.3 / (R * view.z), dx = e.clientX - last[0], dy = e.clientY - last[1], dt = Math.max(0.008, (now - last[2]) / 1000);
@@ -315,7 +275,7 @@ const drop = (e) => {
 };
 cv.addEventListener('pointerup', drop);
 cv.addEventListener('pointercancel', drop);
-cv.addEventListener('pointerleave', () => { tip.classList.remove('on'); near = false; wake(); });
+cv.addEventListener('pointerleave', () => { tip.classList.remove('on'); });
 cv.addEventListener('keydown', (e) => {
     const k = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key];
     if (!k) return;
@@ -338,20 +298,16 @@ const under = (e) => {
 };
 const hover = (e) => {
     const b = box.getBoundingClientRect(), c = under(e);
-    near = Math.hypot(e.clientX - b.left - X, e.clientY - b.top - Y) < R;
     tip.classList.toggle('on', !!c);
     cv.style.cursor = c ? 'pointer' : '';
     if (!c) return;
     tip.textContent = `${name(c)}, ${num(places.find((p) => p[0] === c)[1])}`;
     tip.style.transform = `translate(${clamp(e.clientX - b.left - tip.offsetWidth / 2, 4, W - tip.offsetWidth - 4)}px, ${e.clientY - b.top - 44}px)`;
 };
-hat.addEventListener('click', () => hat.classList.add('toss'));
-hat.addEventListener('animationend', (e) => { if (e.animationName === 'toss') hat.classList.remove('toss'); });
 
-if (still) glow = 2;
-size(); wear();
-if (!still) go(HOME, 2000);
-read('fine.json').then((t) => { fine = feature(t, t.objects.land).features.map((f) => [f.id, ringsOf(f)]); wake(); }).catch(() => {});
+size();
+if (!still) go(HOME, 1500);
+read('fine.json').then((t) => { fine = feature(t, t.objects.land).features.map((f) => [f.id, ringsOf(f)]); if (view.z > 1.25) wake(); }).catch(() => {});
 
 /* ── charts ── */
 const smooth = (p) => p.reduce((d, b, i) => {
@@ -525,7 +481,7 @@ const charts = () => { drawDay(); drawLine(); drawRace(); layCrowd(); };
 charts();
 document.fonts?.ready.then(charts);
 let wide = innerWidth;
-new ResizeObserver(() => { size(); wear(); if (innerWidth !== wide) { wide = innerWidth; charts(); } }).observe(box);
+new ResizeObserver(() => { size(); if (innerWidth !== wide) { wide = innerWidth; charts(); } }).observe(box);
 setInterval(() => { if (!document.hidden) drawDay(); }, 60_000);
 
 newer.then((v) => {

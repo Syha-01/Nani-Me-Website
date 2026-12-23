@@ -2,7 +2,7 @@
 
 /* ── the globe ──
    All of it on one screen: the words and the countries on the left, the globe
-   in its hat on the right. */
+   on the right. */
 .world {
     --head: 73px; position: relative; color: var(--paper); padding: 0 var(--edge);
     background: radial-gradient(90% 100% at 74% 46%, #C22837, var(--red) 45%, #98182400 100%) #981824;
@@ -15,10 +15,9 @@
 .globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .globe canvas:active { cursor: grabbing; }
 .globe canvas:focus-visible { outline-offset: -6px; }
-.globe .hat { position: absolute; left: 0; top: 0; transform-origin: 50% 90%; will-change: transform; }
 .tip { position: absolute; left: 0; top: 0; z-index: 2; padding: 5px 12px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14.5px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .18s; }
 .tip.on { opacity: 1; }
-.says { position: absolute; inset: auto 0 14px; height: 50px; text-align: center; font-size: 15.5px; line-height: 1.4; transition: opacity .2s, translate .45s var(--out); }
+.says { position: absolute; left: 0; right: 0; height: 50px; text-align: center; font-size: 15.5px; line-height: 1.4; transition: opacity .2s, translate .45s var(--out); }
 .says b { display: block; font-size: 18px; }
 .says.off { opacity: 0; translate: 0 6px; }
 
@@ -109,7 +108,7 @@ svg .rule { stroke: var(--hair); }
     .world h1 { padding-top: 32px; font-size: clamp(34px, 10.4vw, 46px); }
     .panel > p { margin-top: 14px; font-size: 17px; }
     .world { display: flex; flex-direction: column; align-items: stretch; }
-    .globe { order: 1; position: relative; top: 0; height: calc(100vw * 1.2 + 62px); max-height: 640px; min-height: 0; margin: 14px calc(var(--edge) * -1) 0; flex: none; }
+    .globe { order: 1; position: relative; top: 0; height: calc(92vw + 82px); max-height: 640px; min-height: 0; margin: 14px calc(var(--edge) * -1) 0; flex: none; }
     #places { order: 2; margin-top: 20px; column-gap: 26px; }
     .more { order: 3; align-self: flex-start; }
     #places button { font-size: 16px; }
