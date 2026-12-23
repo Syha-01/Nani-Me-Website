@@ -1,63 +1,54 @@
-<!--{"title":"Around the world | Tsuzuku","description":"A globe with a dot for every phone and TV that plays Tsuzuku, and what they all watch.","head":"<link rel=\"stylesheet\" href=\"/world.css\">\n<link rel=\"modulepreload\" href=\"/js/world/geo.js\">"}-->
+<!--{"title":"Around the world | Tsuzuku","description":"A globe with a light for every phone and TV that plays Tsuzuku, and what they all watch.","head":"<link rel=\"stylesheet\" href=\"/world.css\">\n<link rel=\"modulepreload\" href=\"/js/world/geo.js\">"}-->
 <div class="seek" aria-hidden="true"><i></i><b></b></div>
 
 <section class="world" id="map">
-  <div class="intro">
+  <div class="panel">
     <h1>Tsuzuku around the world</h1>
-    <p>Every dot is a phone or TV that plays Tsuzuku. So far there are <b id="counted">{{world.counted}}</b> on the map, in {{world.countries}} countries.</p>
-    <p class="fine">Countries have been counted since 17 December, so it’s still filling up.</p>
+    <p>Every light is a phone or TV that plays Tsuzuku. There are <b id="counted">{{world.counted}}</b> so far, in {{world.countries}} countries, and more each day since 17 December.</p>
+    <ol id="places"></ol>
+    <button class="more" id="more" type="button" aria-expanded="false" aria-controls="places"></button>
   </div>
   <div class="globe" id="globe">
-    <canvas tabindex="0" role="img" aria-label="A globe. The countries where Tsuzuku is watched are white, with a red dot for each phone or TV. Drag it, or use the arrow keys, to turn it."></canvas>
-    <button class="hat hat-btn" type="button" aria-label="Toss the hat"><img src="/images/brand/hat.webp" alt="" width="855" height="515"></button>
+    <canvas tabindex="0" role="img" aria-label="A globe with a light for each phone or TV that plays Tsuzuku. Drag it, or use the arrow keys, to turn it."></canvas>
+    <button class="hat hat-btn" type="button" aria-label="Toss the hat"><img src="/images/world/hat.webp" alt="" width="855" height="478"></button>
     <p class="tip" aria-hidden="true"></p>
-    <p class="says" aria-live="polite"></p>
-  </div>
-  <div class="places">
-    <ol id="places"></ol>
-    <div class="rest" id="rest"></div>
+    <p class="says" id="says" aria-live="polite"><b></b><span></span></p>
   </div>
 </section>
 
-<section class="band clock" id="hours">
-  <div class="intro">
+<section class="part" id="hours">
+  <header>
     <h2>It’s always {{world.rush}} somewhere</h2>
-    <p>More episodes end then than in any other hour, by the watcher’s own clock. {{world.quiet}} is the quietest.</p>
-  </div>
-  <figure>
-    <svg id="day" role="img" aria-label="Episodes finished in each hour of the day. They climb through the evening to a peak at {{world.rush}} and fall to the lowest at {{world.quiet}}."></svg>
-    <figcaption id="now"></figcaption>
-  </figure>
+    <p>That’s when the most episodes end, by the watcher’s own clock. {{world.quiet}} is the quietest hour. <span id="now"></span></p>
+  </header>
+  <figure class="draw"><svg id="day" role="img" aria-label="Episodes finished in each hour of the day. They climb through the evening to a peak at {{world.rush}} and fall to the lowest at {{world.quiet}}."></svg></figure>
 </section>
 
-<section class="paper" id="growth">
-  <div class="big">
+<section class="part" id="growth">
+  <header>
     <h2>{{world.hours}} hours</h2>
     <p>That’s how much anime everyone has watched since {{world.since}}. One person would need {{world.years}} years and {{world.odd}} days, without sleeping.</p>
-  </div>
-  <figure>
-    <svg id="line" role="img" aria-label="Hours watched each day, from {{world.start}} on the first full day to a record of {{world.record}} on {{world.recordDay}}."></svg>
-    <p class="read" aria-hidden="true"></p>
-  </figure>
+  </header>
+  <figure class="draw"><svg id="line" role="img" aria-label="Hours watched each day, from {{world.start}} on the first full day to a record of {{world.record}} on {{world.recordDay}}."></svg></figure>
 </section>
 
-<section class="band" id="shows">
-  <div class="intro">
+<section class="part" id="shows">
+  <header>
     <h2>What everyone is watching</h2>
     <p>The ten shows the most people have opened, out of {{world.shows}}.</p>
-  </div>
+  </header>
   <ol class="posters" id="posters"></ol>
 </section>
 
-<section class="band" id="race">
-  <div class="intro">
+<section class="part" id="race">
+  <header>
     <h2>The race for number one</h2>
     <p>Places by week, for the shows on top now. Overgeared passed Black Clover at the end of November and has stayed ahead since.</p>
-  </div>
-  <div class="race"><svg id="lanes" role="img" aria-label="Where the top shows placed each week. Overgeared is first, ahead of Black Clover Season 2."></svg><ol id="ends"></ol></div>
+  </header>
+  <div class="race draw"><svg id="lanes" role="img" aria-label="Where the top shows placed each week. Overgeared is first, ahead of Black Clover Season 2."></svg><ol id="ends"></ol></div>
 </section>
 
-<section class="band taste" id="taste">
+<section class="part taste" id="taste">
   <div>
     <h2>Mostly action</h2>
     <p>How many episodes have each genre. Most shows have a few.</p>
@@ -65,19 +56,20 @@
   </div>
   <div>
     <h2>One in five on a TV</h2>
-    <p>The other four are on a phone or a computer.</p>
-    <svg class="screens" viewBox="0 0 500 250" role="img" aria-label="One TV and four phones">
-      <g fill="none" stroke="var(--line)" stroke-width="3"><rect x="1.5" y="42" width="258" height="152" rx="12" fill="var(--red)" stroke="var(--paper)" stroke-width="6"/><path d="M86 226l10-28M175 226l-10-28" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/></g>
-      <g fill="var(--coal)" stroke="var(--smoke)" stroke-width="3"><rect x="292" y="118" width="44" height="92" rx="9"/><rect x="345" y="118" width="44" height="92" rx="9"/><rect x="398" y="118" width="44" height="92" rx="9"/><rect x="451" y="118" width="44" height="92" rx="9"/></g>
-    </svg>
+    <p>Of every hundred episodes, {{world.tv}} play on a TV and the rest on a phone or computer.</p>
+    <div class="hundred" id="hundred" data-tv="{{world.tv}}" role="img" aria-label="{{world.tv}} of 100 episodes on a TV"></div>
   </div>
 </section>
 
 <section class="get crowd" id="everyone">
-  <h2>All {{world.watchers}} of us</h2>
-  <p>One dot each, by hours watched. Half of us are past {{world.median}} hours.</p>
+  <header>
+    <h2>All {{world.watchers}} of us</h2>
+    <p>One dot each, by hours watched. Half of us are past {{world.median}} hours.</p>
+  </header>
   <canvas id="crowd" role="img" aria-label="One dot for each person, from under half an hour to several hundred hours. Most are between 1 and 30 hours."></canvas>
-  <div class="btns"><a class="btn" href="/#get">Download Tsuzuku</a></div>
-  <p class="fine">Counted from {{world.since}} to {{world.asof}}, without names. A country is named once it has three. Where a dot sits inside its country is random. To leave the map, turn off Count my country in Settings › Privacy. <a href="/privacy/">What Tsuzuku keeps</a></p>
+  <div class="close">
+    <p class="fine">Counted from {{world.since}} to {{world.asof}}, without names. A country is named once it has three. Where a light sits inside its country is random. To leave the map, turn off Count my country in Settings › Privacy. <a href="/privacy/">What Tsuzuku keeps</a></p>
+    <a class="btn" href="/#get">Download Tsuzuku</a>
+  </div>
 </section>
 <script type="module" src="/js/world/world.js"></script>
