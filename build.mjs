@@ -75,6 +75,12 @@ const rewrites = ['privacy', 'terms'].flatMap((p) =>
 
 writeFileSync(at('vercel.json'), JSON.stringify({
     framework: null, buildCommand: '', installCommand: '', outputDirectory: 'public', redirects, rewrites,
+    // Asked for again on every page, the menu's font came late and its text jumped.
+    // A changed font needs a new file name.
+    headers: [
+        { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+        { source: '/images/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
+    ],
 }, null, 2) + '\n');
 
 // A link to nothing stops the build.

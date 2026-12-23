@@ -1,7 +1,7 @@
-@font-face { font-family: Dela; src: url(/fonts/dela.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Zen; font-weight: 400; src: url(/fonts/zen-400.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Zen; font-weight: 500; src: url(/fonts/zen-500.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Zen; font-weight: 700; src: url(/fonts/zen-700.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Dela; src: url(/fonts/dela.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Zen; font-weight: 400; src: url(/fonts/zen-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Zen; font-weight: 500; src: url(/fonts/zen-500.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Zen; font-weight: 700; src: url(/fonts/zen-700.woff2) format('woff2'); font-display: block; }
 
 /* Black, the hat's white and its band. Red is a field or a button, never text
    on black: it's too dark to read there, so links use --red-lit. */
@@ -20,7 +20,7 @@
     color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 88px; }
+html { scroll-padding-top: 88px; overflow-y: scroll; }
 body {
     margin: 0; background: var(--ink); color: var(--smoke);
     font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip;
@@ -228,8 +228,6 @@ figcaption { padding: 12px 2px 0; font-size: 15px; }
 /* ── motion ──
    One opening, then the page moves only with the scroll or a tap. Nothing
    loops, and nothing hides text while it waits for its turn. */
-@view-transition { navigation: auto; }
-.site-head { view-transition-name: head; }
 .react { position: absolute; bottom: 14%; font-size: 34px; opacity: 0; pointer-events: none; }
 .together .tall { position: relative; overflow: visible; }
 .together .tall img { border-radius: inherit; }
