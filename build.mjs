@@ -17,6 +17,9 @@ const vars = {
     support: 'https://paypal.me/Dtmartin7',
     site: SITE,
 };
+for (const f of readdirSync(at('src/icons'))) {
+    vars[`icon.${f.replace('.svg', '')}`] = readFileSync(at('src/icons', f), 'utf8').trim();
+}
 for (const [app, r] of Object.entries(rel)) {
     for (const [k, v] of Object.entries(r)) vars[`${app}.${k}`] = v;
     vars[`${app}.notes`] = `${FILES}/tag/${r.tag}`;
