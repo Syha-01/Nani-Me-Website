@@ -1,12 +1,12 @@
 {
   "phone": {
-    "version": "7.6.0",
-    "date": "23 December 2026",
-    "size": "77 MB",
+    "version": "7.7.0",
+    "date": "25 December 2026",
+    "size": "78 MB",
     "universalSize": "115 MB",
-    "tag": "v7.6.0",
-    "file": "tsuzuku-v7.6.0-arm64.apk",
-    "universalFile": "tsuzuku-v7.6.0-universal.apk"
+    "tag": "v7.7.0",
+    "file": "tsuzuku-v7.7.0-arm64.apk",
+    "universalFile": "tsuzuku-v7.7.0-universal.apk"
   },
   "tv": {
     "version": "4.5.0",
