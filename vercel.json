@@ -36,12 +36,12 @@
     },
     {
       "source": "/atlas",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/tag/atlas-v1.10.2",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/tag/atlas-v1.11.0",
       "permanent": false
     },
     {
       "source": "/atlas/",
-      "destination": "https://github.com/Syha-01/Tsuzuku/releases/tag/atlas-v1.10.2",
+      "destination": "https://github.com/Syha-01/Tsuzuku/releases/tag/atlas-v1.11.0",
       "permanent": false
     },
     {

@@ -113,6 +113,8 @@ const ITEMS = [
   { s: 'done', on: ['phone'], a: 'downloads', by: ['MELI'], t: 'Faster downloads', x: 'Every episode used to wait on a “fast download” try before a byte came down. That step is gone; downloads go straight to the servers.' },
   { s: 'done', on: ['phone'], a: 'lists', by: ['Ayanakoji1225'], t: 'Finished seasons leave Continue Watching', x: 'A last episode closed during its ending counts as watched, so the season leaves the row.' },
   { s: 'done', on: ['phone'], a: 'lists', by: ['AlexGM'], t: 'Episode count saves on Back', x: 'Closing the keyboard with Back saves the number instead of leaving it highlighted.' },
+  { s: 'done', on: ['atlas'], a: 'app', by: ['_garf13ld_'], d: 1, t: 'Made for a big screen', x: 'The menu on the left, on the right or along the top, chat over any page, and the whole app from the keyboard. Atlas 1.11.0.' },
+  { s: 'done', on: ['atlas'], a: 'lists', by: ['_garf13ld_'], d: 1, t: 'Several ways into one account', x: 'Connect Google, AniList, MyAnimeList, or an email and password. Atlas 1.11.0.' },
   { s: 'done', on: ['atlas'], a: 'app', d: 1, t: 'Out of beta', x: 'The first stable Atlas. Atlas 1.10.0.' },
   { s: 'done', on: ['atlas'], a: 'player', d: 1, t: 'No subtitles on an English dub', x: 'English subtitles show over an English dub. Atlas 1.10.0.' },
   { s: 'done', on: ['atlas'], a: 'player', by: ['ozlerkun'], d: 1, t: 'Servers to try first', x: 'Your own order of servers, in Settings. Atlas 1.10.0.' },
