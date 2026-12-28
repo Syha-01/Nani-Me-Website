@@ -14,7 +14,6 @@ const rel = JSON.parse(readFileSync(at('releases.json'), 'utf8'));
 const vars = {
     discord: 'https://discord.gg/pT3MxSY9yd',
     github: 'https://github.com/Syha-01/Tsuzuku',
-    support: 'https://paypal.me/Dtmartin7',
     site: SITE,
 };
 for (const f of readdirSync(at('src/icons'))) {
