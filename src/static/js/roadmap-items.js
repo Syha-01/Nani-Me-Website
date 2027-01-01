@@ -17,6 +17,7 @@ const ITEMS = [
   { s: 'done', on: ['phone'], a: 'app', d: 1, t: 'Update from inside the app', x: 'New versions download and install from Settings › App. Tsuzuku 7.0.' },
   { s: 'done', on: ['phone'], a: 'app', by: ['skirt'], t: 'Delete an account from Settings', x: 'Settings › Privacy deletes your account and everything tied to it. Tsuzuku 7.0.' },
   { s: 'done', on: ['phone'], a: 'sources', by: ['Manikanta2001'], t: 'Characters on the series page', x: 'The characters and their Japanese voices, with pictures. Tsuzuku 7.0.' },
+  { s: 'done', on: ['tv'], a: 'sources', d: 1, t: 'Portuguese on the TV', x: 'TopAnimes plays there too, subtitled or dubbed: Audio on a show’s page, or Português in How you watch. TV 4.7.1.' },
   { s: 'done', on: ['tv'], a: 'app', d: 1, t: 'Updates by themselves', x: 'From Android 12 on, a new version goes in a few minutes after you leave the app, with nothing to confirm. TV 4.7.' },
   { s: 'done', on: ['tv'], a: 'player', by: ['coreocta'], d: 1, t: 'Pause screen off', x: 'A switch in Settings › Playback, so the picture and its subtitles stay up. TV 4.7.' },
   { s: 'done', on: ['tv'], a: 'app', by: ['freeya', 'ch3xmat3'], d: 1, t: 'Plain posters on Home', x: 'Home Page Cover › Minimal is back in Settings › Home. TV 4.7.' },
